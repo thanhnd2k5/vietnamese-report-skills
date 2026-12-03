@@ -33,7 +33,7 @@ function Load-CoverConfig([string]$explicitPath, [string]$assetsDir, [string]$do
     showCoverBorder  = $true
     coverBorder      = 'cover_border.png'
     primaryLogo      = 'logo_ptit.png'
-    facultyLogo      = 'logo_faculty.png'
+    facultyLogo      = ''
   }
 
   $candidates = @()
@@ -409,7 +409,7 @@ try {
         $rIdSingle = if ($hasPrimaryLogo) { 'rIdLogoPtit' } else { 'rIdLogoFaculty' }
         $cxSingle = if ($hasPrimaryLogo) { '906469' } else { '1152000' }
         $logoXml = @"
-<w:p><w:pPr><w:keepLines/><w:spacing w:before="0" w:after="100"/><w:jc w:val="center"/></w:pPr><w:r><w:rPr><w:noProof/></w:rPr><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="$cxSingle" cy="1152000"/><wp:effectExtent l="0" t="0" r="0" b="0"/><wp:docPr id="9002" name="Picture 9002"/><wp:cNvGraphicFramePr><a:graphicFrameLocks xmlns:a="$aNs" noChangeAspect="1"/></wp:cNvGraphicFramePr><a:graphic xmlns:a="$aNs"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic xmlns:pic="$picNs"><pic:nvPicPr><pic:cNvPr id="0" name="logo.png"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="$rIdSingle"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="$cxSingle" cy="1152000"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>
+<w:p><w:pPr><w:keepLines/><w:spacing w:before="0" w:after="0"/><w:jc w:val="center"/></w:pPr><w:r><w:rPr><w:noProof/></w:rPr><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="$cxSingle" cy="1152000"/><wp:effectExtent l="0" t="0" r="0" b="0"/><wp:docPr id="9002" name="Picture 9002"/><wp:cNvGraphicFramePr><a:graphicFrameLocks xmlns:a="$aNs" noChangeAspect="1"/></wp:cNvGraphicFramePr><a:graphic xmlns:a="$aNs"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic xmlns:pic="$picNs"><pic:nvPicPr><pic:cNvPr id="0" name="logo.png"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="$rIdSingle"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="$cxSingle" cy="1152000"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>
 "@
       }
 

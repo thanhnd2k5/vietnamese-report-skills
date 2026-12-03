@@ -1,6 +1,6 @@
 {
   "school": "HỌC VIỆN CÔNG NGHỆ BƯU CHÍNH VIỄN THÔNG",
-  "faculty": "KHOA CÔNG NGHỆ THÔNG TIN",
+  "faculty": "[TÊN KHOA / VIỆN]",
   "docType": "BÁO CÁO BÀI TẬP LỚN",
   "courseTitleLines": [
     "TÊN HỌC PHẦN / MÔN HỌC"
@@ -22,5 +22,5 @@
   "showCoverBorder": true,
   "coverBorder": "cover_border.png",
   "primaryLogo": "logo_ptit.png",
-  "facultyLogo": "logo_faculty.png"
+  "facultyLogo": ""
 }
