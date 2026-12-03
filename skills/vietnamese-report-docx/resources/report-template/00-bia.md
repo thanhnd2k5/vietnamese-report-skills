@@ -32,4 +32,4 @@ Bảng 0.2 liệt kê các ký hiệu và thuật ngữ chuyên ngành dùng xuy
 
 # LỜI MỞ ĐẦU
 
-Trình bày ngắn gọn bối cảnh bài toán, lý do thực hiện đề tài, mục tiêu kỹ thuật chính và bố cục bốn phần của báo cáo.
+Trình bày ngắn gọn bối cảnh bài toán, lý do thực hiện đề tài, mục tiêu kỹ thuật chính và bố cục các phần của báo cáo. (Có thể xóa hoặc chỉnh lại các mục mở đầu này theo yêu cầu từng môn học.)

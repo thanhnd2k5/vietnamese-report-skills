@@ -48,7 +48,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "<path-to-skill>\scripts\ini
 node .\report\scripts\render_diagrams.mjs
 ```
 
-4. Biên soạn các tệp `00-bia.md` đến `04-kiem-thu.md` rồi xuất Word:
+4. Biên soạn các tệp nội dung đánh số (`00-bia.md`, `01-noi-dung.md`, `02-*.md`...) theo cấu trúc môn học của bạn rồi xuất Word:
 
 ```powershell
 cd report

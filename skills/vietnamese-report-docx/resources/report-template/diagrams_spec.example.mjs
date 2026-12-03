@@ -3,7 +3,7 @@ import { buildErdDiagram } from "./scripts/erd_svg.mjs";
 
 export const DIAGRAMS = [
   buildActivityDiagram({
-    name: "hinh-2-3-hoat-dong-mau",
+    name: "hinh-1-1-hoat-dong-mau",
     title: "Biểu đồ hoạt động xử lý yêu cầu mẫu",
     cols: [220, 260, 220],
     nodes: [
@@ -24,7 +24,7 @@ export const DIAGRAMS = [
     ],
   }),
   buildErdDiagram({
-    name: "hinh-2-4-erd-mau",
+    name: "hinh-1-2-erd-mau",
     title: "Sơ đồ thực thể liên kết mẫu",
     width: 760,
     height: 320,

@@ -54,5 +54,5 @@ foreach ($rs in $runtimeScripts) {
 Write-Host "Initialized report workspace at $((Resolve-Path $TargetDir).Path)"
 Write-Host "Next steps:"
 Write-Host "  1. Edit $TargetDir\cover.json with your topic, lecturer, and member details."
-Write-Host "  2. Author chapters 00-bia.md .. 04-kiem-thu.md (place table captions ABOVE tables)."
+Write-Host "  2. Create or edit numbered Markdown files (00-bia.md, 01-*.md, 02-*.md...) matching your course/lecturer outline (place table captions ABOVE tables)."
 Write-Host "  3. Build Word output: cd $TargetDir; .\build.ps1"
