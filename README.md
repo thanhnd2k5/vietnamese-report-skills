@@ -1,71 +1,77 @@
 # Vietnamese Tech Report Skills
 
-Bộ skill và bộ khung tạo báo cáo kỹ thuật tiếng Việt cho đồ án, bài tập lớn và khóa luận ngành **Công nghệ thông tin (CNTT)** và **An toàn thông tin (ATTT)**: từ viết nội dung Markdown chuẩn văn phong kỹ thuật, vẽ sơ đồ HTML/SVG ra PNG, đến đóng gói tệp Word (`.docx`) sạch đẹp.
+Bộ skill viết báo cáo kỹ thuật tiếng Việt cho sinh viên và kỹ sư ngành **Công nghệ thông tin (CNTT)** và **An toàn thông tin (ATTT)**: chuẩn hóa văn phong khách quan, loại bỏ văn AI và lỗi dịch máy, vẽ sơ đồ HTML/SVG ra PNG (không dùng Mermaid) và đóng gói tệp Word (`.docx`) sạch đẹp.
 
-## Thành phần trong repository
+## 1. Cài đặt nhanh
 
-```text
-skills/
-├── vietnamese-tech-report-writing/   # Văn phong kỹ thuật tiếng Việt, chống văn AI, khử dịch máy
-└── vietnamese-report-docx/           # Quy trình gen báo cáo, sơ đồ SVG->PNG và pipeline xuất Word (.docx)
-```
+Chạy bằng `npx skills` (hỗ trợ Antigravity, Claude Code, Cursor, Codex...):
 
-### 1. `vietnamese-tech-report-writing`
-- Chuẩn hóa giọng văn kỹ thuật khách quan (loại bỏ đại từ *tôi, chúng tôi, em, mình*).
-- Loại bỏ các dấu hiệu văn AI (`anti-ai-patterns-vi.md`) và lỗi dịch máy (*"một cách..."*, *"việc..."* thừa, bị động *"được/bị ... bởi"*, chêm tiếng Anh thừa).
-- Quy chuẩn đồ án Việt Nam: tiêu đề tiểu mục viết *Sentence case*, chú thích bảng đặt **phía trên** bảng (`*Bảng X.Y. ...*`), chú thích hình đặt **phía dưới** hình, giữ nguyên mã chuyên ngành (`FR`, `BR`, `ADR`, `TC`, `CVE`, `CWE`, `CVSS`).
-
-### 2. `vietnamese-report-docx`
-- Bộ khung khởi tạo nhanh thư mục `report/` (`scripts/init_report.ps1`) kèm `cover.json` cấu hình trang bìa (tên trường, khoa/viện, học phần, đề tài, giảng viên hướng dẫn, nhóm, danh sách sinh viên, tùy chọn logo/khung bìa).
-- Bộ dựng sơ đồ trắng–đen học thuật bằng HTML/SVG xuất PNG `@2x` qua Chromium (`render_diagrams.mjs`, `activity_svg.mjs`, `erd_svg.mjs`, `svg_helpers.mjs`, `capture_ui.mjs`), thay thế cho Mermaid.
-- Pipeline xuất Word qua Pandoc (`pandoc/core:3.8` trong Docker) + Lua filters (`fit-images.lua`, `ptit-layout.lua`) + hậu xử lý OpenXML (`polish_docx.ps1`) + cập nhật Mục lục (`update_toc_word.ps1`):
-  - Khổ A4, font `Times New Roman`, căn bảng tự động theo nội dung, chống xé hàng qua trang (`cantSplit`), lặp dòng tiêu đề (`tblHeader`).
-  - Chú thích bảng **phía trên** bảng luôn gắn `keepNext` với bảng bên dưới.
-  - **Header/Footer sạch:** không chèn viền ngang `w:pBdr` hay đường kẻ chia ở đầu/chân trang.
-
-## Cài đặt nhanh qua Skills CLI
-
-Cài đặt global cả hai skill cho Antigravity, Claude Code, Cursor, Codex...:
+- **Cài dùng chung cho toàn máy (thêm `-g`):**
 
 ```bash
 npx skills add thanhnd2k5/vietnamese-report-skills -g
 ```
 
-Hoặc chỉ cài riêng phần viết văn phong (nếu không cần xuất Word):
+- **Chỉ cài vào một thư mục dự án (bỏ `-g`):**
 
 ```bash
-npx skills add thanhnd2k5/vietnamese-report-skills@vietnamese-tech-report-writing -g
+cd <thu-muc-du-an>
+npx skills add thanhnd2k5/vietnamese-report-skills
 ```
 
-Hoặc sao chép trực tiếp hai thư mục trong `skills/` vào `.agents/skills/` (Antigravity) hay `.claude/skills/` (Claude Code) của dự án.
+- **Chỉ cài skill viết và sửa văn phong** (nếu không cần tự động xuất Word):
 
-## Khởi tạo và xuất báo cáo trong một dự án mới
-
-1. Khởi tạo thư mục `report/` từ template:
-
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File "<path-to-skill>\scripts\init_report.ps1" -TargetDir ".\report"
+```bash
+npx skills add thanhnd2k5/vietnamese-report-skills --skill vietnamese-tech-report-writing -g
 ```
 
-2. Sửa `report\cover.json` theo thông tin môn học/nhóm thực hiện (hoặc đặt `"facultyLogo": ""` nếu chỉ dùng một logo).
-3. Nếu cần vẽ sơ đồ PNG từ HTML/SVG, sao chép `diagrams_spec.example.mjs` thành `diagrams_spec.mjs`, định nghĩa sơ đồ và chạy:
+*(Tùy chọn: thêm `-a antigravity` hoặc `-a claude-code` để chỉ cài cho một công cụ; thêm `--copy` nếu muốn chép tệp trực tiếp thay vì symlink; hoặc `git clone` rồi copy thủ công hai thư mục trong `skills/` vào `.agents/skills/` hay `.claude/skills/`.)*
+
+## 2. Cách sử dụng với AI Agent
+
+Sau khi cài xong, bạn không cần nhớ đường dẫn script — chỉ cần nhắn trực tiếp cho AI theo đúng nhu cầu:
+
+- **Chỉ viết hoặc biên tập chữ:** *"Viết lại mục này theo skill `vietnamese-tech-report-writing`, bỏ văn phong AI và lỗi dịch máy."*
+- **Làm báo cáo hoàn chỉnh và xuất Word:** *"Dùng hai skill viết báo cáo để lập dàn bài theo yêu cầu môn học này, tạo khung vào thư mục `bao-cao/` (tên thư mục tùy bạn chọn) và xuất file `.docx`."*
+
+Cấu trúc chương mục **không cố định** (báo cáo lab ATTT, tiểu luận, đồ án phân tích thiết kế hay khóa luận đều chia tệp `00-bia.md`, `01-*.md`, `02-*.md`... theo đúng mẫu giảng viên yêu cầu).
+
+## 3. Hai skill trong repository
+
+| Skill | Phạm vi phụ trách | Điểm chính |
+| --- | --- | --- |
+| `vietnamese-tech-report-writing` | Văn phong & biên tập nội dung | Giọng khách quan (bỏ *tôi, chúng tôi, em, mình*), lọc dấu hiệu văn AI (`anti-ai-patterns-vi.md`), khử dịch máy, giữ nguyên mã chuyên ngành (`FR`, `BR`, `ADR`, `TC`, `CVE`, `CWE`, `CVSS`, `OWASP`), tiêu đề *Sentence case*, chú thích bảng đặt **phía trên** bảng |
+| `vietnamese-report-docx` | Cấu trúc báo cáo, vẽ sơ đồ & xuất `.docx` | Khởi tạo khung Markdown linh hoạt + `cover.json` (mặc định có sẵn logo trường PTIT và khung bìa), vẽ sơ đồ SVG→PNG `@2x` thay cho Mermaid (`activity_svg.mjs`, `erd_svg.mjs`, `svg_helpers.mjs`), xuất Word chuẩn A4 `Times New Roman` `12 pt`, bảng `TableGrid` đen–trắng nền trơn (không tô màu header), **Header/Footer sạch không kẻ vạch chia** |
+
+## 4. Chạy thủ công bằng dòng lệnh (tùy chọn)
+
+Nếu muốn tự chạy ngoài giao diện chat, trong thư mục dự án chạy lần lượt:
+
+1. Khởi tạo khung báo cáo vào thư mục bất kỳ (ví dụ `.\report` hoặc `.\bao-cao`):
 
 ```powershell
-node .\report\scripts\render_diagrams.mjs
+powershell -NoProfile -ExecutionPolicy Bypass -File "<duong-dan-skill>\scripts\init_report.ps1" -TargetDir ".\bao-cao"
 ```
 
-4. Biên soạn các tệp nội dung đánh số (`00-bia.md`, `01-noi-dung.md`, `02-*.md`...) theo cấu trúc môn học của bạn rồi xuất Word:
+2. Mở `cover.json` trong thư mục vừa tạo để điền thông tin môn học, đề tài, giảng viên, thành viên (đặt `"group": ""` nếu làm cá nhân; muốn thêm logo khoa thứ hai thì đặt ảnh vào `assets/` và điền tên tệp vào `"facultyLogo"`).
+3. Nếu cần vẽ sơ đồ PNG từ HTML/SVG, chép `diagrams_spec.example.mjs` thành `diagrams_spec.mjs`, chỉnh nội dung rồi chạy:
 
 ```powershell
-cd report
+node .\bao-cao\scripts\render_diagrams.mjs
+```
+
+4. Viết các tệp `00-bia.md`, `01-*.md`... (giữ chú thích `*Bảng X.Y. ...*` ở **phía trên** bảng), rồi chạy xuất Word:
+
+```powershell
+cd .\bao-cao
 .\build.ps1
 ```
 
-Tệp kết quả nằm tại `report\build\bao-cao.docx`.
+Tệp Word đầu ra nằm tại `build\bao-cao.docx` (hoặc dùng `bash ./build.sh` trên Git Bash / Linux).
 
-## Yêu cầu môi trường (chỉ cần khi dựng ảnh & xuất Word)
+## 5. Yêu cầu môi trường (chỉ cần khi tự render ảnh & build Word)
 
-- **Docker** (dùng image `pandoc/core:3.8` trong `build.ps1` / `build.sh`).
+- **Docker** với image `pandoc/core:3.8` (dùng trong `build.ps1` / `build.sh`).
 - **PowerShell** (Windows) để chạy `polish_docx.ps1`.
-- **Microsoft Word** (tùy chọn trên Windows) để tự động cập nhật số trang Mục lục qua `update_toc_word.ps1`.
-- **Node.js (>= 18) + Chrome/Chromium/Edge** (tùy chọn) để chạy `render_diagrams.mjs` / `capture_ui.mjs`.
+- **Microsoft Word** *(tùy chọn trên Windows)* để tự động cập nhật số trang Mục lục qua `update_toc_word.ps1`.
+- **Node.js (>= 18) + Chrome/Chromium/Edge** *(tùy chọn)* để chạy `render_diagrams.mjs` hoặc `capture_ui.mjs`.
