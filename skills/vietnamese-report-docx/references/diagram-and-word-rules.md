@@ -26,7 +26,8 @@ Khi sinh `.docx` bằng code hoặc AI, mô hình rất hay tự thêm đường
 ### 2.2. Không dùng `---` làm đường chia mục trong Markdown
 Trong Markdown chuẩn Pandoc, một dòng chỉ gồm `---` (ngăn cách đoạn văn) được chuyển thành đường kẻ ngang (`Horizontal Rule`) trong Word. Trong báo cáo kỹ thuật, **không đặt `---` giữa các phần hoặc chương**; dùng tiêu đề cấp mục và `<!--PAGEBREAK-->` (hoặc `pageBreakBefore` trên `Heading1`) để phân tách rõ ràng.
 
-### 2.3. Chống bảng vỡ hàng, trôi tiêu đề và trang trắng cuối file
+### 2.3. Bảng dùng `TableGrid` đen–trắng nền trơn, chống vỡ hàng và trôi tiêu đề
+- Dùng style `TableGrid` (`Table Grid` mặc định của Word) với viền đơn đen `#000000`, nền trắng, hàng tiêu đề chữ đen in đậm — **không tự ý tô màu nền header (xanh, xám) hay kẻ sọc xen kẽ** trừ khi mẫu biểu quy định riêng.
 - Mọi hàng bảng gắn `<w:cantSplit/>` để một hàng không bị xé đôi sang trang sau.
 - Hàng tiêu đề đầu tiên (`ri = 0`) gắn `<w:tblHeader/>` (tự lặp lại khi bảng dài sang trang mới) và `<w:keepNext/>`.
 - Chú thích bảng đặt **phía trên** bảng luôn giữ `<w:keepNext/>` để không bị kẹt đơn độc ở cuối trang trong khi bảng nhảy sang trang kế tiếp.

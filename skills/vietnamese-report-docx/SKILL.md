@@ -63,7 +63,7 @@ Kiểm tra nhanh tệp `report/build/bao-cao.docx` sau khi build:
 1. Trang bìa hiển thị đúng thông tin trong `cover.json`, không sót placeholder mẫu.
 2. Mục lục đã cập nhật số trang; ngắt trang đúng đầu mỗi Chương/Phần lớn; không có trang trắng thừa ở cuối tài liệu.
 3. **Header và Footer sạch:** không có đường kẻ ngang phân cách (`w:pBdr` hoặc `Shape`) ở đầu trang hay chân trang; phần nội dung chính chỉ đánh số trang gọn ở Footer.
-4. Mọi chú thích bảng đều nằm **phía trên** và gắn liền với bảng tương ứng; không có hàng bảng bị cắt đôi qua trang; ảnh sơ đồ rõ nét và không bị cắt mép A4.
+4. Mọi chú thích bảng đều nằm **phía trên** và gắn liền với bảng tương ứng; bảng dùng kiểu `TableGrid` đen–trắng nền trơn (không tô màu nền header), không có hàng bảng bị cắt đôi qua trang; ảnh sơ đồ rõ nét và không bị cắt mép A4.
 
 ## 3. Yêu cầu môi trường build Word
 
