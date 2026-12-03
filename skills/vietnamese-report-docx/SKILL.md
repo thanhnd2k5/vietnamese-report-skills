@@ -39,7 +39,7 @@ Mở `report/cover.json` và điền thông tin thật (`school`, `faculty`, `do
 
 ### Bước 3: Chốt dàn bài và vẽ sơ đồ PNG (không dùng Mermaid)
 - Chốt danh sách chương/mục theo đề bài hoặc giảng viên (tham khảo thêm các mẫu gợi ý trong [references/report-structure.md](./references/report-structure.md) nếu cần).
-- Không nhúng khối mã `mermaid` vào tệp Markdown báo cáo. Thiết kế sơ đồ bằng HTML/SVG qua `scripts/render_diagrams.mjs` (hỗ trợ sẵn `activity_svg.mjs` cho biểu đồ hoạt động UML và `erd_svg.mjs` cho sơ đồ ERD) để xuất ảnh PNG `@2x` vào `report/images/`.
+- Không nhúng khối mã `mermaid` vào tệp Markdown báo cáo. Thiết kế sơ đồ bằng HTML/SVG qua `scripts/render_diagrams.mjs` (hỗ trợ sẵn `activity_svg.mjs` cho biểu đồ hoạt động UML, `erd_svg.mjs` cho sơ đồ ERD, và `svg_helpers.mjs` với các hàm `drawActor`, `drawUseCase`, `drawPackage`, `drawFlowRect`, `drawDiamond`, `polyline`, `drawEdgeLabel` có lớp `.halo` để vẽ Use Case, lưu đồ, cây quyết định, sơ đồ mạng/kiến trúc) để xuất ảnh PNG `@2x` vào `report/images/`.
 - Nếu cần chụp ảnh giao diện hoặc minh chứng web tự động, dùng `scripts/capture_ui.mjs` kèm tệp cấu hình JSON riêng.
 
 ### Bước 4: Biên soạn các tệp Markdown theo quy chuẩn

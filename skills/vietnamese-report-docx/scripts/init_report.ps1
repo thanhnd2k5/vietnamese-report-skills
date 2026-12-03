@@ -45,6 +45,7 @@ $runtimeScripts = @(
   'erd_svg.mjs',
   'polish_docx.ps1',
   'render_diagrams.mjs',
+  'svg_helpers.mjs',
   'update_toc_word.ps1'
 )
 foreach ($rs in $runtimeScripts) {

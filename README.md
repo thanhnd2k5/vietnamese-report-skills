@@ -17,7 +17,7 @@ skills/
 
 ### 2. `vietnamese-report-docx`
 - Bộ khung khởi tạo nhanh thư mục `report/` (`scripts/init_report.ps1`) kèm `cover.json` cấu hình trang bìa (tên trường, khoa/viện, học phần, đề tài, giảng viên hướng dẫn, nhóm, danh sách sinh viên, tùy chọn logo/khung bìa).
-- Bộ dựng sơ đồ trắng–đen học thuật bằng HTML/SVG xuất PNG `@2x` qua Chromium (`render_diagrams.mjs`, `activity_svg.mjs`, `erd_svg.mjs`, `capture_ui.mjs`), thay thế cho Mermaid.
+- Bộ dựng sơ đồ trắng–đen học thuật bằng HTML/SVG xuất PNG `@2x` qua Chromium (`render_diagrams.mjs`, `activity_svg.mjs`, `erd_svg.mjs`, `svg_helpers.mjs`, `capture_ui.mjs`), thay thế cho Mermaid.
 - Pipeline xuất Word qua Pandoc (`pandoc/core:3.8` trong Docker) + Lua filters (`fit-images.lua`, `ptit-layout.lua`) + hậu xử lý OpenXML (`polish_docx.ps1`) + cập nhật Mục lục (`update_toc_word.ps1`):
   - Khổ A4, font `Times New Roman`, căn bảng tự động theo nội dung, chống xé hàng qua trang (`cantSplit`), lặp dòng tiêu đề (`tblHeader`).
   - Chú thích bảng **phía trên** bảng luôn gắn `keepNext` với bảng bên dưới.

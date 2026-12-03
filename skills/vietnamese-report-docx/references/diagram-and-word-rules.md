@@ -39,8 +39,10 @@ Trong Markdown chuẩn Pandoc, một dòng chỉ gồm `---` (ngăn cách đoạ
 ## 3. Quy tắc vẽ sơ đồ bằng HTML/SVG thay cho Mermaid
 
 - Không đặt khối ` ```mermaid ` trong các tệp chương báo cáo (Pandoc không tự render Mermaid ra ảnh khi build `.docx` ngoại tuyến, và khối Mermaid dễ vỡ bố cục khi dài).
-- Định nghĩa sơ đồ trong `diagrams_spec.mjs` bằng HTML/SVG (hoặc dùng hai hàm dựng chuẩn mực trắng–đen có sẵn trong `scripts/`):
+- Định nghĩa sơ đồ trong `diagrams_spec.mjs` bằng HTML/SVG (hoặc dùng các bộ dựng trắng–đen có sẵn trong `scripts/`):
   - `buildActivityDiagram(...)` trong `scripts/activity_svg.mjs` cho biểu đồ hoạt động UML.
   - `buildErdDiagram(...)` trong `scripts/erd_svg.mjs` cho sơ đồ thực thể liên kết ERD.
+  - `svg_helpers.mjs` (`buildSvgDiagram`, `drawActor`, `drawUseCase`, `drawPackage`, `drawFlowRect`, `drawDiamond`, `polyline`, `drawEdgeLabel`) cho sơ đồ Use Case, lưu đồ, cây quyết định, phân rã chức năng hoặc sơ đồ kiến trúc/mạng. Dùng sẵn lớp `.halo` (`paint-order: stroke; stroke: #FFFFFF`) trên chữ nhãn đè lên đường nối để giữ nét rõ mà không che đứt dây.
+  - Với sơ đồ bố cục bằng HTML/CSS Grid hoặc Flex nhiều hộp phức tạp, có thể dựng khối bằng HTML/CSS rồi dùng `<script>` đo `getBoundingClientRect()` trước khi vẽ đường `<path>` SVG nối chính xác vào cạnh từng hộp, giúp tránh lệch mũi tên khi đổi nội dung chữ.
 - Chạy `node report/scripts/render_diagrams.mjs` để Chromium kết xuất ra tệp `.png` độ phân giải `@2x` vào `report/images/`.
 - Quy ước màu sơ đồ học thuật: ưu tiên nền trắng `#ffffff`, nét đen `#000000`, xám nhẹ `#f3f4f6` / `#e5e7eb` cho tiêu đề hộp hoặc vùng nhóm để in đen trắng vẫn rõ nét.
