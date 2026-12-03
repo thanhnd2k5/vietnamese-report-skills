@@ -25,10 +25,16 @@ skills/
 
 ## Cài đặt nhanh qua Skills CLI
 
-Cài đặt global cho Antigravity, Claude Code, Cursor, Codex...:
+Cài đặt global cả hai skill cho Antigravity, Claude Code, Cursor, Codex...:
 
 ```bash
-npx skills add <github-username>/<repo-name> -g
+npx skills add thanhnd2k5/vietnamese-report-skills -g
+```
+
+Hoặc chỉ cài riêng phần viết văn phong (nếu không cần xuất Word):
+
+```bash
+npx skills add thanhnd2k5/vietnamese-report-skills@vietnamese-tech-report-writing -g
 ```
 
 Hoặc sao chép trực tiếp hai thư mục trong `skills/` vào `.agents/skills/` (Antigravity) hay `.claude/skills/` (Claude Code) của dự án.
