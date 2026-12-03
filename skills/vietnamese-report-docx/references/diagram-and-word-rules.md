@@ -1,0 +1,46 @@
+# Quy chuẩn Markdown, vẽ sơ đồ và xuất Word sạch
+
+Tài liệu này liệt kê các quy tắc kỹ thuật khi soạn thảo `.md` và viết kịch bản dựng `.docx` để tránh các lỗi trình bày phổ biến của AI khi xuất Microsoft Word.
+
+## 1. Quy ước đánh dấu trong Markdown
+
+| Cú pháp / Quy ước | Cách dùng đúng | Lưu ý khi Pandoc xử lý |
+| --- | --- | --- |
+| `<!--PTIT_COVER_PAGE-->` | Đặt trên một dòng riêng ở đầu `00-bia.md` | `ptit-layout.lua` đổi thành marker để `polish_docx.ps1` chèn trang bìa từ `cover.json` |
+| `<!--PTIT_TOC_PLACEHOLDER-->` | Đặt trên một dòng riêng ở vị trí muốn chèn Mục lục | `polish_docx.ps1` thay bằng trường `TOC \o "1-3"` của Word |
+| `<!--PAGEBREAK-->` | Đặt trên một dòng riêng tại điểm cần sang trang | `fit-images.lua` đổi thành `<w:br w:type="page"/>` trong Word và ẩn khi xem trên GitHub |
+| `<!-- include: generated/csdl.md -->` | Đặt trên một dòng riêng để nhúng tệp Markdown sinh tự động | `build.ps1` / `build.sh` gộp nội dung tệp đó trước khi gọi Pandoc |
+| Chú thích bảng (**phía trên**) | Đặt `*Bảng X.Y. Tên bảng*` ở dòng ngay trước bảng Markdown (cách 1 dòng trống phía trên bảng nếu cần, không đặt thêm chữ khác chen giữa) | `ptit-layout.lua` gắn style `Table Caption`, `polish_docx.ps1` gắn `keepNext` để tiêu đề bảng luôn đi cùng bảng ở bên dưới |
+| Chú thích hình (**phía dưới**) | Viết `![Hình X.Y. Tên hình](images/ten-anh.png)` đứng thành một đoạn riêng | Pandoc tự tạo đoạn `ImageCaption` nằm dưới ảnh từ phần alt text. Không viết thêm dòng `*Hình X.Y.*` thứ hai bên dưới ảnh |
+
+## 2. Các lỗi trình bày Word cần chặn ngay từ đầu
+
+### 2.1. Tuyệt đối không tạo gạch chia ở Header và Footer
+Khi sinh `.docx` bằng code hoặc AI, mô hình rất hay tự thêm đường viền dưới cho Header (`<w:pBdr><w:bottom .../></w:pBdr>`) hoặc đường viền trên cho Footer (`<w:pBdr><w:top .../></w:pBdr>`), hoặc gắn viền vào style `Header`/`Footer` trong `styles.xml`. Người dùng Word thông thường bấm `Delete` trong Header/Footer không xóa được đường kẻ này.
+
+**Quy chuẩn bắt buộc cho script xuất Word:**
+- Header các trang nội dung dùng XML trống hoàn toàn (`<w:hdr><w:p><w:pPr><w:pStyle w:val="Header"/></w:pPr></w:p></w:hdr>`), không `w:pBdr`, không `Shape`/`Horizontal Line`.
+- Footer chỉ chứa trường số trang (`PAGE`), căn giữa, không `w:pBdr` phía trên.
+- Trong `styles.xml`, không gán `w:pBdr` cho style `Header` hoặc `Footer`.
+
+### 2.2. Không dùng `---` làm đường chia mục trong Markdown
+Trong Markdown chuẩn Pandoc, một dòng chỉ gồm `---` (ngăn cách đoạn văn) được chuyển thành đường kẻ ngang (`Horizontal Rule`) trong Word. Trong báo cáo kỹ thuật, **không đặt `---` giữa các phần hoặc chương**; dùng tiêu đề cấp mục và `<!--PAGEBREAK-->` (hoặc `pageBreakBefore` trên `Heading1`) để phân tách rõ ràng.
+
+### 2.3. Chống bảng vỡ hàng, trôi tiêu đề và trang trắng cuối file
+- Mọi hàng bảng gắn `<w:cantSplit/>` để một hàng không bị xé đôi sang trang sau.
+- Hàng tiêu đề đầu tiên (`ri = 0`) gắn `<w:tblHeader/>` (tự lặp lại khi bảng dài sang trang mới) và `<w:keepNext/>`.
+- Chú thích bảng đặt **phía trên** bảng luôn giữ `<w:keepNext/>` để không bị kẹt đơn độc ở cuối trang trong khi bảng nhảy sang trang kế tiếp.
+- Nếu cuối tài liệu kết thúc ngay bằng một bảng (trước `<w:sectPr>`), chèn một đoạn trống cỡ `1pt` (`line="20" lineRule="exact"`, `sz="2"`) để Word không tự sinh thêm một trang trắng thừa ở cuối báo cáo.
+
+### 2.4. Tự co kích thước hình ảnh theo vùng in A4
+- `fit-images.lua` tự đặt chiều cao tối đa `21cm` cho ảnh dọc (`height > 1.3 * width`).
+- `polish_docx.ps1` giới hạn kích thước hiển thị ảnh inline trong vùng in A4 (chiều rộng tối đa `5544000 EMU` ≈ `15,4 cm`, chiều cao tối đa `7200000 EMU` ≈ `20,0 cm`) và gắn `keepNext` để hình luôn đi cùng dòng chú thích bên dưới.
+
+## 3. Quy tắc vẽ sơ đồ bằng HTML/SVG thay cho Mermaid
+
+- Không đặt khối ` ```mermaid ` trong các tệp chương báo cáo (Pandoc không tự render Mermaid ra ảnh khi build `.docx` ngoại tuyến, và khối Mermaid dễ vỡ bố cục khi dài).
+- Định nghĩa sơ đồ trong `diagrams_spec.mjs` bằng HTML/SVG (hoặc dùng hai hàm dựng chuẩn mực trắng–đen có sẵn trong `scripts/`):
+  - `buildActivityDiagram(...)` trong `scripts/activity_svg.mjs` cho biểu đồ hoạt động UML.
+  - `buildErdDiagram(...)` trong `scripts/erd_svg.mjs` cho sơ đồ thực thể liên kết ERD.
+- Chạy `node report/scripts/render_diagrams.mjs` để Chromium kết xuất ra tệp `.png` độ phân giải `@2x` vào `report/images/`.
+- Quy ước màu sơ đồ học thuật: ưu tiên nền trắng `#ffffff`, nét đen `#000000`, xám nhẹ `#f3f4f6` / `#e5e7eb` cho tiêu đề hộp hoặc vùng nhóm để in đen trắng vẫn rõ nét.
