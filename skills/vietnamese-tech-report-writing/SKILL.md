@@ -16,7 +16,7 @@ Kỹ năng này chuẩn hóa cách viết và biên tập lại báo cáo bài t
 
 ## 1. Giọng văn và ngôi xưng chuẩn
 
-- **Ưu tiên diễn đạt khách quan, tránh đại từ cá nhân:** Không dùng *tôi, chúng tôi, em, bọn em, mình*. Thay bằng chủ thể kỹ thuật gắn trực tiếp với đối tượng xử lý (*hệ thống, phân hệ, lược đồ, API, bộ kiểm thử, tài liệu, cơ chế kiểm soát*) hoặc câu khuyết chủ ngữ tự nhiên trong tiếng Việt (*"Tách dữ liệu vị trí khỏi đợt tuyển...", "Khóa cấu trúc vòng ngay khi đợt chuyển sang trạng thái mở..."*).
+- **Ưu tiên diễn đạt khách quan, tránh đại từ cá nhân:** Không dùng *tôi, chúng tôi, em, bọn em, mình*. Thay bằng chủ thể kỹ thuật gắn trực tiếp với đối tượng xử lý (*hệ thống, phân hệ, lược đồ, API, bộ kiểm thử, tài liệu, cơ chế kiểm soát*) hoặc câu khuyết chủ ngữ tự nhiên trong tiếng Việt (*"Tách riêng phiên làm việc khỏi bộ nhớ đệm...", "Chặn gói tin giả mạo ngay tại lớp kiểm tra chữ ký..."*).
 - **Giữ góc nhìn của người làm thực tế:** Trình bày bài toán gặp phải, lý do chọn giải pháp kỹ thuật, cơ chế vận hành trong mã nguồn hoặc cấu hình, và bằng chứng kiểm chứng thực tế đáp ứng yêu cầu đề bài. Không đứng từ bên ngoài bình luận vĩ mô, không ca ngợi sáo rỗng, và không tự liệt kê nhược điểm hay thiếu sót ngoài phạm vi mẫu báo cáo yêu cầu.
 - **Tránh lặp tên nhóm thực hiện:** Chỉ dùng cụm trung tính như *nhóm thực hiện* hoặc *báo cáo* ở những chỗ bắt buộc nêu bối cảnh khảo sát hoặc phân công công việc, không mở đầu đoạn nào cũng bằng *"Nhóm chúng tôi đã..."* hay *"Nhóm tiến hành..."*.
 
@@ -41,7 +41,7 @@ Kỹ năng này chuẩn hóa cách viết và biên tập lại báo cáo bài t
 Trước khi biên tập một chương dài hoặc rà soát toàn bộ báo cáo, đọc hai tài liệu tham chiếu đi kèm:
 
 - [Bảng nhận diện dấu hiệu AI và lỗi dịch máy tiếng Việt](./references/anti-ai-patterns-vi.md): Phân loại đầy đủ các dấu hiệu nội dung, cấu trúc câu, định dạng Markdown và từ vựng dịch máy cần loại bỏ khi viết báo cáo tiếng Việt.
-- [Ví dụ đối chiếu Trước và Sau cho báo cáo CNTT](./references/before-after-examples.md): Các mẫu sửa thực tế cho từng phần của đồ án (mở đầu chương, khảo sát hiện trạng, phân tích chức năng, lựa chọn kiến trúc, dẫn bảng/hình, đánh giá và đối chiếu mục tiêu).
+- [Ví dụ đối chiếu Trước và Sau cho báo cáo CNTT và ATTT](./references/before-after-examples.md): Các mẫu sửa thực tế cho từng phần của đồ án (mở đầu chương, lựa chọn kiến trúc, cơ chế xử lý, dẫn bảng/hình, đánh giá mục tiêu và phân tích bảo mật ATTT).
 
 ## 4. Quy trình làm việc 4 bước
 

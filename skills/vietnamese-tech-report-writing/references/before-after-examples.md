@@ -103,3 +103,22 @@ Tài liệu này minh họa cách viết lại các đoạn văn thường gặp
 > Đối chiếu với bốn mục tiêu kỹ thuật đặt ra ở Chương 1 (Bảng 4.8), bản cài đặt hoàn thiện luồng xử lý khép kín từ tạo đợt tuyển, tiếp nhận hồ sơ, điều phối Kanban, chấm điểm phỏng vấn đến phát hành Offer và ghi vết kiểm toán. Toàn bộ 11 bộ kiểm thử tích hợp API trên PostgreSQL 16 và 40 ca Playwright E2E trên Chrome đều chạy đạt mà không bỏ qua khẳng định nào.
 >
 > Về mặt xử lý đồng thời và tính nhất quán dữ liệu, các thao tác chuyển vòng, phê duyệt vượt định biên và chốt `Offer` đều chạy trong giao dịch `Serializable` kết hợp khóa lạc quan `revision`, bảo đảm loại bỏ ghi đè mất cập nhật khi nhiều nhân sự thao tác song song. Số liệu bảng điều khiển tổng hợp đọc qua giao dịch `READ ONLY, REPEATABLE READ` theo múi giờ `Asia/Ho_Chi_Minh`, giữ khớp hoàn toàn giữa các thẻ thống kê và bảng tiến độ chỉ tiêu.
+
+---
+
+## Mẫu 6. Phân tích lỗ hổng và kết quả kiểm chứng an toàn thông tin (ATTT)
+
+### Trước (mở bài vĩ mô, liệt kê in đậm vụn, dùng `—` và "một cách")
+
+> Trong bối cảnh các cuộc tấn công mạng ngày càng tinh vi và phức tạp, lỗ hổng kiểm soát truy cập trên API đang trở thành mối đe dọa nghiêm trọng đối với các hệ thống web hiện đại. Qua quá trình rà soát, lỗ hổng `IDOR` (`CWE-639`) không chỉ cho phép kẻ tấn công đọc trái phép hồ sơ của người dùng khác, mà còn phơi bày điểm yếu trong cơ chế xác thực phiên — vốn chưa được kiểm tra một cách chặt chẽ tại tầng điều phối:
+>
+> - **Nguyên nhân gốc rễ:** Endpoint `GET /api/orders/{id}` tin tưởng trực tiếp vào tham số đường dẫn do client gửi lên mà không đối chiếu chủ sở hữu.
+> - **Giải pháp khắc phục triệt để:** Bổ sung lớp kiểm tra quyền sở hữu ở tầng `Service` nhằm bảo vệ dữ liệu một cách tối ưu và nâng cao độ an toàn cho toàn hệ thống.
+
+**Các điểm cần sửa:** Sáo ngữ mở đầu (*"Trong bối cảnh các cuộc tấn công mạng ngày càng tinh vi..."*), khuôn *"không chỉ... mà còn..."*, dấu `—` chêm giữa câu, chia hai ý thành gạch đầu dòng in đậm rời rạc, cụm *"một cách chặt chẽ"*, *"một cách tối ưu"*, *"nâng cao độ an toàn"*.
+
+### Sau (nêu thẳng cơ chế lỗi, bằng chứng kiểm thử và biện pháp vá)
+
+> Kết quả kiểm thử trên endpoint `GET /api/orders/{id}` ghi nhận lỗ hổng phân quyền ngang mức (`CWE-639`, `CVSS 7.5`) do hàm xử lý truy vấn trực tiếp theo `order_id` mà không đối chiếu với `user_id` trong token JWT. Khi dùng tài khoản `user_a` gửi yêu cầu kèm mã đơn của `user_b`, máy chủ vẫn trả về mã `200 OK` cùng toàn bộ thông tin chi tiết đơn hàng.
+>
+> Để khắc phục, tầng kiểm soát truy cập bổ sung điều kiện ràng buộc `owner_id = current_user.id` ngay trong câu truy vấn đọc dữ liệu và chỉ cho phép vai trò `ADMIN` truy cập phạm vi toàn hệ thống. Sau khi cập nhật, các ca kiểm thử truy cập chéo tài khoản đều bị chặn với mã phản hồi `403 Forbidden` và được ghi vết vào bảng `security_audit_logs`.
