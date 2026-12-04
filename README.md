@@ -1,6 +1,6 @@
 # Vietnamese Tech Report Skills
 
-Bộ skill viết báo cáo kỹ thuật tiếng Việt cho sinh viên và kỹ sư ngành **Công nghệ thông tin (CNTT)** và **An toàn thông tin (ATTT)**: chuẩn hóa văn phong khách quan, loại bỏ văn AI và lỗi dịch máy, vẽ sơ đồ HTML/SVG ra PNG (không dùng Mermaid) và đóng gói tệp Word (`.docx`) sạch đẹp.
+Bộ skill nghiên cứu, lập dàn bài và viết báo cáo kỹ thuật tiếng Việt cho sinh viên và kỹ sư ngành **Công nghệ thông tin (CNTT)** và **An toàn thông tin (ATTT)**: bóc bài toán từ trang trắng và research không bịa thông tin, dựng dàn bài chuẩn không chia vụn, chứng thực số liệu qua công cụ thật, chuẩn hóa văn phong khách quan, vẽ sơ đồ HTML/SVG ra PNG (không dùng Mermaid) và đóng gói tệp Word (`.docx`) sạch đẹp.
 
 ## 1. Cài đặt nhanh
 
@@ -25,21 +25,29 @@ npx skills add thanhnd2k5/vietnamese-report-skills
 npx skills add thanhnd2k5/vietnamese-report-skills --skill vietnamese-tech-report-writing -g
 ```
 
-*(Tùy chọn: thêm `-a antigravity` hoặc `-a claude-code` để chỉ cài cho một công cụ; thêm `--copy` nếu muốn chép tệp trực tiếp thay vì symlink; hoặc `git clone` rồi copy thủ công hai thư mục trong `skills/` vào `.agents/skills/` hay `.claude/skills/`.)*
+- **Chỉ cài skill research, lập dàn bài và chứng thực báo cáo:**
+
+```bash
+npx skills add thanhnd2k5/vietnamese-report-skills --skill vietnamese-tech-research-report -g
+```
+
+*(Tùy chọn: thêm `-a antigravity` hoặc `-a claude-code` để chỉ cài cho một công cụ; thêm `--copy` nếu muốn chép tệp trực tiếp thay vì symlink; hoặc `git clone` rồi copy thủ công các thư mục trong `skills/` vào `.agents/skills/` hay `.claude/skills/`.)*
 
 ## 2. Cách sử dụng với AI Agent
 
 Sau khi cài xong, bạn không cần nhớ đường dẫn script — chỉ cần nhắn trực tiếp cho AI theo đúng nhu cầu:
 
+- **Đi từ tên đề tài trống trơn tới dàn bài chuẩn:** *"Dùng skill `vietnamese-tech-research-report` ở chế độ Đầy đủ để phân tích đề tài này, liệt kê điểm mở, research nguồn chuẩn và lập `OUTLINE.md` cho báo cáo."*
 - **Chỉ viết hoặc biên tập chữ:** *"Viết lại mục này theo skill `vietnamese-tech-report-writing`, bỏ văn phong AI và lỗi dịch máy."*
-- **Làm báo cáo hoàn chỉnh và xuất Word:** *"Dùng hai skill viết báo cáo để lập dàn bài theo yêu cầu môn học này, tạo khung vào thư mục `bao-cao/` (tên thư mục tùy bạn chọn) và xuất file `.docx`."*
+- **Làm báo cáo hoàn chỉnh và xuất Word:** *"Dùng bộ skill viết báo cáo (`vietnamese-tech-research-report`, `vietnamese-tech-report-writing`, `vietnamese-report-docx`) để research, lập dàn bài theo yêu cầu môn học này, tạo khung vào thư mục `bao-cao/` (tên thư mục tùy bạn chọn) và xuất file `.docx`."*
 
-Cấu trúc chương mục **không cố định** (báo cáo lab ATTT, tiểu luận, đồ án phân tích thiết kế hay khóa luận đều chia tệp `00-bia.md`, `01-*.md`, `02-*.md`... theo đúng mẫu giảng viên yêu cầu).
+Cấu trúc chương mục **không cố định** (báo cáo lab ATTT, tiểu luận, nghiên cứu ML, đồ án phân tích thiết kế hay khóa luận đều chia tệp `00-bia.md`, `01-*.md`, `02-*.md`... theo đúng mẫu giảng viên yêu cầu hoặc nhánh đề tài phù hợp).
 
-## 3. Hai skill trong repository
+## 3. Ba skill trong repository
 
 | Skill | Phạm vi phụ trách | Điểm chính |
 | --- | --- | --- |
+| `vietnamese-tech-research-report` | Suy luận từ trang trắng, research & kiểm chứng | Phân tích 4 trục & chốt điểm mở (*Zero-to-Spec*), research nguồn thật (*Không công bố* khi thiếu dữ liệu), lập dàn bài chống chia vụn và cấm tiêu đề câu hỏi (3 nhánh CNTT / ATTT / Nghiên cứu–ML, 2 chế độ Gọn / Đầy đủ), bộ 3 `Công cụ – Điều kiện – Bằng chứng` + ảnh chụp công cụ, phản biện nội bộ trong chat (cấm ghi vào báo cáo) |
 | `vietnamese-tech-report-writing` | Văn phong & biên tập nội dung | Giọng khách quan (bỏ *tôi, chúng tôi, em, mình*), lọc dấu hiệu văn AI (`anti-ai-patterns-vi.md`), khử dịch máy, giữ nguyên mã chuyên ngành (`FR`, `BR`, `ADR`, `TC`, `CVE`, `CWE`, `CVSS`, `OWASP`), tiêu đề *Sentence case*, chú thích bảng đặt **phía trên** bảng |
 | `vietnamese-report-docx` | Cấu trúc báo cáo, vẽ sơ đồ & xuất `.docx` | Khởi tạo khung Markdown linh hoạt + `cover.json` (mặc định có sẵn logo trường PTIT và khung bìa), vẽ sơ đồ SVG→PNG `@2x` thay cho Mermaid (`activity_svg.mjs`, `erd_svg.mjs`, `svg_helpers.mjs`), xuất Word chuẩn A4 `Times New Roman` `12 pt`, bảng `TableGrid` đen–trắng nền trơn (không tô màu header), **Header/Footer sạch không kẻ vạch chia** |
 
