@@ -7,6 +7,7 @@ description: >-
   `report/` directory, adapting an outline to a course or lecturer template,
   rendering UML/ERD/architecture PNG diagrams, or exporting clean A4 Times New
   Roman `.docx` reports without header/footer divider borders.
+license: MIT
 ---
 
 # Quy trình tạo báo cáo kỹ thuật và xuất Word chuẩn

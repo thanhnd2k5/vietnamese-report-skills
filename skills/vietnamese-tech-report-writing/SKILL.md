@@ -8,6 +8,7 @@ description: >-
   tells (bulleted bold-header lists, em dashes, negative parallelisms, puffery,
   translationese, uniform paragraph cadence), or checking thesis formatting
   conventions.
+license: MIT
 ---
 
 # Hướng dẫn văn phong báo cáo kỹ thuật CNTT và An toàn thông tin tiếng Việt

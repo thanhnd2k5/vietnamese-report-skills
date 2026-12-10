@@ -9,6 +9,7 @@ description: >-
   or metrics, preventing micro-fragmented or question-style outlines, aligning
   tools and raw evidence with report tables, or preparing thorough technical
   reports before prose polishing and DOCX export.
+license: MIT
 ---
 
 # Quy trình suy luận, research và xây dựng báo cáo kỹ thuật có kiểm chứng

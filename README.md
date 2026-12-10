@@ -83,3 +83,9 @@ Tệp Word đầu ra nằm tại `build\bao-cao.docx` (hoặc dùng `bash ./buil
 - **PowerShell** (Windows) để chạy `polish_docx.ps1`.
 - **Microsoft Word** *(tùy chọn trên Windows)* để tự động cập nhật số trang Mục lục qua `update_toc_word.ps1`.
 - **Node.js (>= 18) + Chrome/Chromium/Edge** *(tùy chọn)* để chạy `render_diagrams.mjs` hoặc `capture_ui.mjs`.
+
+## 6. Giấy phép
+
+Mã nguồn, kịch bản và tài liệu trong kho lưu trữ này được phát hành theo giấy phép [MIT](./LICENSE).
+
+*(Lưu ý: Biểu trưng [logo_ptit.png](./skills/vietnamese-report-docx/resources/report-template/assets/logo_ptit.png) thuộc quyền sở hữu của Học viện Công nghệ Bưu chính Viễn thông và chỉ được đính kèm để minh họa mẫu trang bìa; vui lòng thay bằng biểu trưng phù hợp khi sử dụng cho đơn vị khác.)*
