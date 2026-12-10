@@ -163,6 +163,16 @@ try {
   </w:p>
 </w:ftr>
 "@
+  $locYearEsc = Escape-Xml ([string]$coverCfg['locationYear'])
+  $ftrCover = @"
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:ftr xmlns:w="$wNs" xmlns:r="$rNs">
+  <w:p>
+    <w:pPr><w:pStyle w:val="Footer"/><w:spacing w:before="0" w:after="0"/><w:jc w:val="center"/></w:pPr>
+    <w:r><w:rPr><w:b/><w:bCs/><w:color w:val="000000"/><w:sz w:val="26"/><w:szCs w:val="26"/></w:rPr><w:t>$locYearEsc</w:t></w:r>
+  </w:p>
+</w:ftr>
+"@
   $hdrBody = $hdrEmpty
   $ftrBody = @"
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
@@ -180,6 +190,7 @@ try {
   $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
   [System.IO.File]::WriteAllText((Join-Path $workDir 'word\header_ptit_empty.xml'), $hdrEmpty, $utf8NoBom)
   [System.IO.File]::WriteAllText((Join-Path $workDir 'word\footer_ptit_empty.xml'), $ftrEmpty, $utf8NoBom)
+  [System.IO.File]::WriteAllText((Join-Path $workDir 'word\footer_ptit_cover.xml'), $ftrCover, $utf8NoBom)
   [System.IO.File]::WriteAllText((Join-Path $workDir 'word\footer_ptit_roman.xml'), $ftrRoman, $utf8NoBom)
   [System.IO.File]::WriteAllText((Join-Path $workDir 'word\header_ptit_body.xml'), $hdrBody, $utf8NoBom)
   [System.IO.File]::WriteAllText((Join-Path $workDir 'word\footer_ptit_body.xml'), $ftrBody, $utf8NoBom)
@@ -195,6 +206,7 @@ try {
   foreach ($ov in @(
     @{ Part = '/word/header_ptit_empty.xml'; Type = 'application/vnd.openxmlformats-officedocument.wordprocessingml.header+xml' },
     @{ Part = '/word/footer_ptit_empty.xml'; Type = 'application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml' },
+    @{ Part = '/word/footer_ptit_cover.xml'; Type = 'application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml' },
     @{ Part = '/word/footer_ptit_roman.xml'; Type = 'application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml' },
     @{ Part = '/word/header_ptit_body.xml'; Type = 'application/vnd.openxmlformats-officedocument.wordprocessingml.header+xml' },
     @{ Part = '/word/footer_ptit_body.xml'; Type = 'application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml' }
@@ -212,6 +224,7 @@ try {
   $relEntries = @(
     @{ Id = 'rIdHdrEmpty'; Type = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships/header'; Target = 'header_ptit_empty.xml' },
     @{ Id = 'rIdFtrEmpty'; Type = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer'; Target = 'footer_ptit_empty.xml' },
+    @{ Id = 'rIdFtrCover'; Type = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer'; Target = 'footer_ptit_cover.xml' },
     @{ Id = 'rIdFtrRoman'; Type = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer'; Target = 'footer_ptit_roman.xml' },
     @{ Id = 'rIdHdrBody';  Type = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships/header'; Target = 'header_ptit_body.xml' },
     @{ Id = 'rIdFtrBody';  Type = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer'; Target = 'footer_ptit_body.xml' }
@@ -371,9 +384,9 @@ try {
     <w:drawing>
       <wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="0" behindDoc="1" locked="1" layoutInCell="1" allowOverlap="1">
         <wp:simplePos x="0" y="0"/>
-        <wp:positionH relativeFrom="margin"><wp:align>center</wp:align></wp:positionH>
-        <wp:positionV relativeFrom="margin"><wp:align>center</wp:align></wp:positionV>
-        <wp:extent cx="6480000" cy="9244800"/>
+        <wp:positionH relativeFrom="page"><wp:align>center</wp:align></wp:positionH>
+        <wp:positionV relativeFrom="page"><wp:align>center</wp:align></wp:positionV>
+        <wp:extent cx="6696000" cy="9552960"/>
         <wp:effectExtent l="0" t="0" r="0" b="0"/>
         <wp:wrapNone/>
         <wp:docPr id="9001" name="CoverFrameBorder"/>
@@ -382,7 +395,7 @@ try {
           <pic:pic xmlns:pic="$picNs">
             <pic:nvPicPr><pic:cNvPr id="0" name="cover_border.png"/><pic:cNvPicPr/></pic:nvPicPr>
             <pic:blipFill><a:blip r:embed="rIdCoverBorder"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>
-            <pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="6480000" cy="9244800"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr>
+            <pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="6696000" cy="9552960"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr>
           </pic:pic>
         </a:graphicData></a:graphic>
       </wp:anchor>
@@ -460,23 +473,23 @@ try {
         $metaRowsXml += "<w:tr><w:trPr><w:jc w:val=`"center`"/></w:trPr><w:tc><w:tcPr><w:tcW w:w=`"2891`" w:type=`"dxa`"/></w:tcPr><w:p><w:pPr><w:keepLines/><w:spacing w:before=`"0`" w:after=`"0`" w:line=`"288`" w:lineRule=`"auto`"/></w:pPr><w:r><w:rPr><w:b/><w:bCs/><w:color w:val=`"000000`"/><w:sz w:val=`"26`"/><w:szCs w:val=`"26`"/></w:rPr><w:t>$memLabelEsc</w:t></w:r></w:p></w:tc><w:tc><w:tcPr><w:tcW w:w=`"4365`" w:type=`"dxa`"/></w:tcPr>$memParas</w:tc></w:tr>`n"
       }
 
-      $locYearEsc = Escape-Xml ([string]$coverCfg['locationYear'])
+      $coverFtrId = if ([string]::IsNullOrWhiteSpace($locYearEsc)) { 'rIdFtrEmpty' } else { 'rIdFtrCover' }
       $facultyPara = ''
       if (-not [string]::IsNullOrWhiteSpace($facultyEsc)) {
-        $facultyPara = "<w:p><w:pPr><w:keepLines/><w:spacing w:before=`"0`" w:after=`"380`"/><w:jc w:val=`"center`"/></w:pPr><w:r><w:rPr><w:b/><w:bCs/><w:color w:val=`"000000`"/><w:sz w:val=`"26`"/><w:szCs w:val=`"26`"/></w:rPr><w:t>$facultyEsc</w:t></w:r></w:p>"
+        $facultyPara = "<w:p><w:pPr><w:keepLines/><w:spacing w:before=`"0`" w:after=`"400`"/><w:jc w:val=`"center`"/></w:pPr><w:r><w:rPr><w:b/><w:bCs/><w:color w:val=`"000000`"/><w:sz w:val=`"26`"/><w:szCs w:val=`"26`"/></w:rPr><w:t>$facultyEsc</w:t></w:r></w:p>"
       }
 
       $coverXml = @"
 <w:p>
-  <w:pPr><w:keepLines/><w:spacing w:before="80" w:after="40"/><w:jc w:val="center"/></w:pPr>
+  <w:pPr><w:keepLines/><w:spacing w:before="140" w:after="40"/><w:jc w:val="center"/></w:pPr>
   $borderDrawing
   <w:r><w:rPr><w:b/><w:bCs/><w:color w:val="000000"/><w:sz w:val="26"/><w:szCs w:val="26"/></w:rPr><w:t>$schoolEsc</w:t></w:r>
 </w:p>
 $facultyPara
 $logoXml
-<w:p><w:pPr><w:keepLines/><w:spacing w:before="460" w:after="60" w:line="269" w:lineRule="auto"/><w:jc w:val="center"/></w:pPr><w:r><w:rPr><w:b/><w:bCs/><w:color w:val="000000"/><w:sz w:val="48"/><w:szCs w:val="48"/></w:rPr><w:t>$docTypeEsc</w:t></w:r></w:p>
+<w:p><w:pPr><w:keepLines/><w:spacing w:before="780" w:after="60" w:line="269" w:lineRule="auto"/><w:jc w:val="center"/></w:pPr><w:r><w:rPr><w:b/><w:bCs/><w:color w:val="000000"/><w:sz w:val="48"/><w:szCs w:val="48"/></w:rPr><w:t>$docTypeEsc</w:t></w:r></w:p>
 $courseXml
-<w:p><w:pPr><w:keepLines/><w:spacing w:before="0" w:after="440" w:line="293" w:lineRule="auto"/><w:jc w:val="center"/></w:pPr>$topicRuns</w:p>
+<w:p><w:pPr><w:keepLines/><w:spacing w:before="0" w:after="680" w:line="293" w:lineRule="auto"/><w:jc w:val="center"/></w:pPr>$topicRuns</w:p>
 <w:tbl>
   <w:tblPr><w:tblW w:w="0" w:type="auto"/><w:jc w:val="center"/><w:tblBorders><w:top w:val="none"/><w:left w:val="none"/><w:bottom w:val="none"/><w:right w:val="none"/><w:insideH w:val="none"/><w:insideV w:val="none"/></w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="15" w:type="dxa"/><w:left w:w="30" w:type="dxa"/><w:bottom w:w="25" w:type="dxa"/><w:right w:w="30" w:type="dxa"/></w:tblCellMar></w:tblPr>
   <w:tblGrid><w:gridCol w:w="2891"/><w:gridCol w:w="4365"/></w:tblGrid>
@@ -484,17 +497,16 @@ $courseXml
 </w:tbl>
 <w:p>
   <w:pPr>
-    <w:keepLines/><w:spacing w:before="720" w:after="0"/><w:jc w:val="center"/>
+    <w:spacing w:before="0" w:after="0"/>
     <w:sectPr>
       <w:headerReference w:type="default" r:id="rIdHdrEmpty"/>
-      <w:footerReference w:type="default" r:id="rIdFtrEmpty"/>
+      <w:footerReference w:type="default" r:id="$coverFtrId"/>
       <w:pgSz w:w="11906" w:h="16838"/>
-      <w:pgMar w:top="1332" w:right="1417" w:bottom="1021" w:left="1417" w:header="708" w:footer="708" w:gutter="0"/>
+      <w:pgMar w:top="1720" w:right="1417" w:bottom="1900" w:left="1417" w:header="708" w:footer="1440" w:gutter="0"/>
       <w:pgNumType w:start="1"/>
       <w:cols w:space="720"/>
     </w:sectPr>
   </w:pPr>
-  <w:r><w:rPr><w:b/><w:bCs/><w:color w:val="000000"/><w:sz w:val="26"/><w:szCs w:val="26"/></w:rPr><w:t>$locYearEsc</w:t></w:r>
 </w:p>
 "@
       foreach ($n in (Parse-Fragment $docXml $coverXml)) { $body.InsertBefore($n, $p) | Out-Null }

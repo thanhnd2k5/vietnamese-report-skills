@@ -54,9 +54,9 @@ Thực hiện tuần tự từ Pha 1 đến Pha 5; chỉ nạp tệp tham chiế
 
 ### Pha 4. Thu thập bằng chứng và đối chiếu chéo (`Evidence Grounding`)
 Đọc [Quy tắc chứng thực công cụ, số liệu và đối chiếu chéo](./references/evidence-and-cross-check.md).
-- Áp dụng luật **"Không có số liệu mồ côi"**: mọi con số trong bài đều phải truy được về bộ ba **Công cụ chuẩn (tên + phiên bản) + Điều kiện/Môi trường chạy + Minh chứng thô (log, JSON/JTL, PCAP, ảnh chụp)**.
+- Áp dụng luật **"Không có số liệu mồ côi"** theo đúng vai trò trình bày: mọi con số trong bài đều phải truy được về bộ ba **Công cụ chuẩn (tên + phiên bản) + Điều kiện/Môi trường chạy + Minh chứng thô (log, JSON/JTL, PCAP, ảnh chụp)**. Việc đối chiếu mã nguồn hay log thô là để bảo đảm tính trung thực của cơ chế và số liệu đo, không phải để chép nguyên định danh hậu trường dev hay hoàn cảnh máy cá nhân vào văn bản báo cáo.
 - Dùng đúng công cụ chuẩn của bài toán (JMeter/k6 cho đo tải HTTP, Pytest/Vitest cho kiểm thử tự động, Nmap/OWASP ZAP/Burp/Wireshark cho ATTT, tập test tách biệt cho ML); không dùng script tự chế thay thế cho công cụ đo tải hay quét bảo mật chuyên dụng rồi gọi là đánh giá chuẩn.
-- Ảnh chụp giao diện và ảnh chụp kết quả công cụ phải chụp **sau lần sửa mã nguồn/cấu hình cuối cùng**, trên dữ liệu kịch bản rõ ràng. Thực hiện đối chiếu chéo để bảng số liệu, sơ đồ, chữ viết và hiện trường thật khớp nhau 100%.
+- Ảnh chụp giao diện và ảnh chụp kết quả công cụ phải chụp **sau lần sửa mã nguồn/cấu hình cuối cùng**, trên dữ liệu kịch bản rõ ràng. Không chèn ảnh CI hoặc log màn hình làm lộ nhãn nhánh/phân kỳ nội bộ, tên tài khoản cá nhân đơn lẻ hay cảnh báo nhiễu khi bảng kết quả đã tóm tắt đủ; không tự đưa thông số máy cá nhân hoặc dấu vết giả lập cục bộ khi đề bài không yêu cầu. Thực hiện đối chiếu chéo để bảng số liệu, sơ đồ, chữ viết và hiện trường thật khớp nhau 100%.
 
 ### Pha 5. Viết chuẩn kỹ thuật và kiểm toán phản biện nội bộ
 Đọc [Danh sách kiểm toán nội bộ và lằn ranh đỏ](./references/internal-audit-and-anti-patterns.md).
@@ -69,7 +69,7 @@ Thực hiện tuần tự từ Pha 1 đến Pha 5; chỉ nạp tệp tham chiế
 
 Trước khi kết thúc, tự xác nhận đủ 5 điều kiện:
 1. Mục lục gọn, không có tiêu đề dạng câu hỏi và không có tiểu mục vụn chỉ dài vài dòng.
-2. Mọi nhận định định lượng và bảng kết quả đều khớp tên công cụ, phiên bản, cấu hình môi trường và tệp/ảnh minh chứng thật.
+2. Mọi nhận định định lượng và bảng kết quả đều khớp tên công cụ, phiên bản, điều kiện môi trường và tệp/ảnh minh chứng thật; đồng thời sạch nhãn phân kỳ nội bộ, commit hash, biến kịch bản test chưa giải thích và không gán cứng tham số mẫu ở Phần Thiết kế.
 3. Các phần ngoài phạm vi được rào rõ thành giả định hoặc hướng mở rộng, không tự bới móc khuyết điểm vô cớ và không chép nhật ký sửa lỗi vào thân bài.
 4. Mọi trích dẫn `[n]` đều có nguồn thật đã đọc qua và nội dung bảng so sánh không suy diễn vượt tài liệu gốc.
 5. Không còn bất kỳ dòng ghi chú phản biện nội bộ nào của AI lọt vào nội dung báo cáo.

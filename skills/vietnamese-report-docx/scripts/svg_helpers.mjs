@@ -134,8 +134,8 @@ export function drawPackage(x, y, w, h, title, {
   tabW = 200,
   tabH = 26,
   fill = "#FFFFFF",
-  tabFill = PALETTE.fillTint,
-  stroke = PALETTE.strokeMuted,
+  tabFill = "#FFFFFF",
+  stroke = PALETTE.stroke,
 } = {}) {
   return `
   <g>

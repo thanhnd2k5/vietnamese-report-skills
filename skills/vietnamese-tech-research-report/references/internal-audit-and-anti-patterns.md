@@ -28,6 +28,9 @@ Trước khi chốt bản cuối, tự rà toàn bộ báo cáo theo 4 câu hỏ
    - Có đoạn kết chương rập khuôn *"Mặc dù đạt nhiều kết quả... vẫn còn thách thức..."* hoặc tự bới khuyết điểm vô cớ không?
 4. **Câu hỏi "Đầu và cuối bài có khớp nhau không?"**
    - Những tình huống gãy / mối đe dọa nêu ở phần mở đầu đã có phần phân tích cơ chế xử lý và ca kiểm thử chứng minh tương ứng chưa?
+5. **Câu hỏi "Người ngoài đọc có hiểu mà không cần mở mã nguồn không?"**
+   - Báo cáo có còn sót nhãn phân kỳ nội bộ, commit hash, tên script test phụ trợ, tên lớp nội bộ, biến kịch bản mẫu chưa giới thiệu hoặc khóa log thô của script đo không?
+   - Phần Thiết kế đã tách bạch cấu hình mặc định (có thể tham số hóa) khỏi cổng ánh xạ và tên nút ví dụ của môi trường thực nghiệm chưa; phần Môi trường có tránh lộ thông số máy cá nhân hoặc dấu vết giả lập cục bộ khi đề bài không yêu cầu chưa?
 
 ## 3. Lằn ranh đỏ về đầu ra (nghiêm cấm rò vào báo cáo)
 

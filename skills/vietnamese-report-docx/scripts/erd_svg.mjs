@@ -1,6 +1,6 @@
 /**
  * Classic black-and-white Entity-Relationship Diagram (ERD) SVG generator:
- * - Crisp white entity boxes with black borders, light-gray headers, and PK / FK / UNI tags
+ * - Crisp pure-white entity boxes with black borders, horizontal header dividers, and PK / FK / UNI tags
  * - White diamond relationship nodes with black borders and labels
  * - Clean orthogonal lines and explicit 1 / N / 0..1 / M cardinality labels
  */
@@ -22,7 +22,7 @@ export function buildErdDiagram({ name, title, width = 1140, height = 700, entit
     const h = headH + e.cols.length * rowH + padB;
     boxMap.set(e.id, { ...e, w, h, cx: e.x + w / 2, cy: e.y + h / 2 });
 
-    const headerFill = e.infra ? "#ffffff" : "#e5e7eb";
+    const headerFill = "#ffffff";
     const stroke = e.infra ? "#374151" : "#000000";
     const titleColor = "#000000";
 
@@ -136,7 +136,7 @@ export function buildErdDiagram({ name, title, width = 1140, height = 700, entit
   const noteSvg = notes
     .map(
       (n) =>
-        `<rect x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h ?? 30}" rx="2" fill="#f9fafb" stroke="#4b5563"/>
+        `<rect x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h ?? 30}" rx="2" fill="#ffffff" stroke="#000000" stroke-width="1"/>
          <text x="${n.x + 12}" y="${n.y + 19}" font-size="11.5" fill="#000000">${esc(n.text)}</text>`
     )
     .join("");

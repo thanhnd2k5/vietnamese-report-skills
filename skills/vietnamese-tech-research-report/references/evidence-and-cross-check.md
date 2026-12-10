@@ -9,7 +9,7 @@ Bất kỳ con số định lượng hoặc bảng kết quả kiểm chứng n�
 | Thành phần bắt buộc | Yêu cầu cụ thể | Ví dụ đúng (CNTT & ATTT) |
 | --- | --- | --- |
 | **1. Công cụ chuẩn & phiên bản** | Khai báo đích danh trong mục/bảng Công cụ (tên phần mềm, nhà cung cấp hoặc cộng đồng, phiên bản chính xác). | `Apache JMeter 5.6.3`, `Pytest 9.2.0`, `Vitest 5.1.0`, `OWASP ZAP 2.15`, `Nmap 7.95`, `Wireshark 4.4`. |
-| **2. Điều kiện & môi trường đo** | Ghi rõ cấu hình phần cứng/OS/mạng và tham số kịch bản (số luồng, thời gian ramp-up, số vòng lặp, tập dữ liệu, cấu hình lab). | `250` người dùng đồng thời trong `1` giây (`1.500` HTTP requests) trên Docker `12` CPU, `11,3 GiB` RAM; quét trên mạng lab cô lập `10.10.0.0/24`. |
+| **2. Điều kiện & môi trường đo** | Ghi rõ môi trường thực thi (OS/runtime/mô hình nút) và tham số kịch bản (số luồng, kích thước dữ liệu, cấu hình lab). Tránh tự đưa thông số máy cá nhân (mẫu CPU tiêu dùng, dung lượng RAM lẻ) hoặc chi tiết lộ cách dựng giả lập đơn máy khi đề bài không yêu cầu benchmark phần cứng. | `250` người dùng đồng thời trong `1` giây (`1.500` HTTP requests) trên cụm thử nghiệm Linux 64-bit; quét trên mạng lab cô lập `10.10.0.0/24`. |
 | **3. Bằng chứng thô & ảnh chụp** | Lưu tệp log gốc và chụp ảnh giao diện/kết quả công cụ để sẵn sàng đối chiếu khi bảo vệ. | Tệp `results.jtl`, `statistics.json`, JUnit XML, tệp `.pcap`, báo cáo HTML của ZAP/JMeter và ảnh chụp màn hình tương ứng. |
 
 ### Nguyên tắc chọn công cụ đo thay cho script tự chế
@@ -25,21 +25,22 @@ Không chỉ chụp giao diện ứng dụng, một báo cáo kỹ thuật chắ
    - Với báo cáo hệ thống web, ưu tiên chụp cố định kích thước khung hình sạch (hoặc qua kịch bản tự động như `capture_ui.mjs`) để hình nét khi chèn vào Word.
 2. **Ảnh chụp màn hình công cụ kiểm thử / thực nghiệm (chứng thực số liệu):**
    - Lưu ảnh chụp bảng điều khiển kết quả của công cụ đo (ví dụ: ảnh JMeter HTML Dashboard, ảnh terminal chạy đủ bộ kiểm thử đạt 100%, ảnh kết quả quét OWASP ZAP / Nmap / log SIEM / Wireshark sau khi vá lỗ hổng).
-   - Ảnh chụp công cụ là bằng chứng trực quan mạnh nhất để khẳng định số liệu chạy từ thực nghiệm thật chứ không phải tự nhập bảng.
+   - Ảnh chụp công cụ là bằng chứng trực quan mạnh nhất để khẳng định số liệu chạy từ thực nghiệm thật chứ không phải tự nhập bảng. Tuy nhiên, cần kiểm tra nội dung trước khi chèn: nếu ảnh chụp CI/log làm lộ nhãn phân kỳ nội bộ, commit hash, tài khoản cá nhân đơn lẻ hoặc chứa nhiều cảnh báo nhiễu, nên cắt gọn hoặc chỉ trình bày bảng tổng hợp thay vì đưa nguyên ảnh vào báo cáo.
 
 ## 3. Kỹ thuật kéo dữ liệu tự động và chặn sai lệch phút chót (`Cross-Check`)
 
 ### Kéo dữ liệu từ nguồn thật thay vì gõ tay
 - **Cấu trúc CSDL:** Xuất danh sách bảng, kiểu dữ liệu, khóa chính/ngoại trực tiếp từ schema cơ sở dữ liệu đang chạy.
 - **Kết quả kiểm thử & hiệu năng:** Trích xuất từ báo cáo JUnit XML, tệp `statistics.json` của JMeter, hoặc log đầu ra của công cụ đánh giá để tránh lỗi gõ nhầm số.
-- **Môi trường đo sạch:** Trước khi chạy đo tài nguyên (`docker stats`, đo CPU/RAM) hoặc đo hiệu năng, tắt các container và tiến trình nặng của dự án khác không liên quan để log thô không bị nhiễu.
+- **Môi trường đo sạch:** Trước khi chạy đo tài nguyên (`RSS` qua `/proc/<pid>/statm`, Prometheus hoặc giám sát hệ điều hành) hay đo hiệu năng, tắt các tiến trình nặng không liên quan để log thô không bị nhiễu.
 
 ### Bảng đối chiếu chéo trước khi đóng báo cáo (`Final Cross-Check`)
 Thực hiện rà soát nhanh sau lần chỉnh sửa mã nguồn hoặc cấu hình lab cuối cùng:
 
 | Điểm đối chiếu | Điều cần kiểm tra khớp 100% |
 | --- | --- |
-| **Mã nguồn / Lab ↔ Văn bản & Sơ đồ** | Tên dịch vụ, endpoint API, tên bảng/cột, mã trạng thái, cổng mạng, luật tường lửa/WAF trong bài viết và sơ đồ khớp hoàn toàn với phiên bản cuối cùng đang chạy. |
+| **Mã nguồn / Lab ↔ Văn bản & Sơ đồ** | Tên dịch vụ, endpoint API, tên bảng/cột, mã trạng thái, luật tường lửa/WAF trong bài viết và sơ đồ khớp hoàn toàn với phiên bản cuối cùng đang chạy; phần Thiết kế tách bạch giá trị mặc định/tham số hóa khỏi cổng và tên nút mẫu. |
 | **Bảng công cụ ↔ Bảng kết quả** | Mọi bảng số liệu kiểm thử, hiệu năng hoặc quét bảo mật đều có dòng khai báo công cụ + phiên bản tương ứng trong mục Công cụ kiểm thử. |
 | **Log thô ↔ Bảng số liệu** | Tổng số ca đạt/trượt, thời gian trung bình, trung vị, `p95`, tỷ lệ lỗi hoặc điểm `CVSS` trong bảng khớp từng con số với tệp log gốc mới nhất. |
-| **Hiện trạng cuối ↔ Ảnh chụp** | Không dùng ảnh chụp giao diện cũ hoặc ảnh đo từ lần chạy trước khi sửa lỗi nghiêm trọng. |
+| **Hiện trạng cuối ↔ Ảnh chụp** | Không dùng ảnh chụp giao diện cũ hoặc ảnh đo từ lần chạy trước khi sửa lỗi nghiêm trọng; ảnh chụp không dính nhãn nội bộ gây mâu thuẫn với văn bản. |
+| **Người đọc ngoài dự án ↔ Thuật ngữ & Kịch bản** | Không để sót mã phân kỳ phát triển, commit hash, tên lớp/biến nội bộ chưa giới thiệu, khóa JSON thô của script test hay tên thực thể thử nghiệm giả lập mà người đọc bên ngoài không hiểu. |
