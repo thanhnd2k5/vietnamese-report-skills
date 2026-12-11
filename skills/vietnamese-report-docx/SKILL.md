@@ -41,6 +41,7 @@ Mở `report/cover.json` và điền thông tin thật (`school`, `faculty`, `do
 ### Bước 3: Chốt dàn bài và vẽ sơ đồ PNG (không dùng Mermaid)
 - Chốt danh sách chương/mục theo đề bài hoặc giảng viên (tham khảo thêm các mẫu gợi ý trong [references/report-structure.md](./references/report-structure.md) nếu cần).
 - Không nhúng khối mã `mermaid` vào tệp Markdown báo cáo. Thiết kế sơ đồ bằng HTML/SVG qua `scripts/render_diagrams.mjs` (hỗ trợ sẵn `activity_svg.mjs` cho biểu đồ hoạt động UML, `erd_svg.mjs` cho sơ đồ ERD, và `svg_helpers.mjs` với các hàm `drawActor`, `drawUseCase`, `drawPackage`, `drawFlowRect`, `drawDiamond`, `polyline`, `drawEdgeLabel` có lớp `.halo` để vẽ Use Case, lưu đồ, cây quyết định, sơ đồ mạng/kiến trúc) để xuất ảnh PNG `@2x` vào `report/images/`.
+- **Giữ sơ đồ ở mức khái niệm, dễ đọc khi in A4:** Không nhồi tên hàm, cờ cấu hình, từ khóa SQL hay đoạn mô tả dài 3–4 dòng vào các sơ đồ đặt vấn đề, HLD, topology hay lưu đồ xử lý (chỉ ERD dùng tên bảng/cột và biểu đồ số liệu dùng tên đối tượng đo); với luồng nhiều tác nhân nên dùng Sequence/Swimlane và mở kiểm tra trực quan từng PNG sau khi render theo [references/diagram-and-word-rules.md](./references/diagram-and-word-rules.md).
 - Nếu cần chụp ảnh giao diện hoặc minh chứng web tự động, dùng `scripts/capture_ui.mjs` kèm tệp cấu hình JSON riêng.
 
 ### Bước 4: Biên soạn các tệp Markdown theo quy chuẩn
@@ -64,7 +65,7 @@ Kiểm tra nhanh tệp `report/build/bao-cao.docx` sau khi build:
 1. Trang bìa hiển thị đúng thông tin trong `cover.json`, không sót placeholder mẫu và dòng địa danh–năm (`locationYear`) nằm gọn sát cạnh dưới khung bìa.
 2. Mục lục đã cập nhật số trang; ngắt trang đúng đầu mỗi Chương/Phần lớn; không có trang trắng thừa ở cuối tài liệu.
 3. **Header và Footer sạch:** không có đường kẻ ngang phân cách (`w:pBdr` hoặc `Shape`) ở đầu trang hay chân trang; phần nội dung chính chỉ đánh số trang gọn ở Footer.
-4. Mọi chú thích bảng đều nằm **phía trên** và gắn liền với bảng tương ứng; bảng dùng kiểu `TableGrid` đen–trắng nền trơn (không tô màu nền header), không có hàng bảng bị cắt đôi qua trang; ảnh sơ đồ nền trắng thuần sắc nét (tránh các khung/hộp nền xám lồng nhau) và không bị cắt mép A4.
+4. Mọi chú thích bảng đều nằm **phía trên** và gắn liền với bảng tương ứng; bảng dùng kiểu `TableGrid` đen–trắng nền trơn (không tô màu nền header), không có hàng bảng bị cắt đôi qua trang; ảnh sơ đồ nền trắng thuần sắc nét (tránh các khung/hộp nền xám lồng nhau), chữ đủ lớn dễ đọc, thoáng khái niệm (không nhồi code hay mô tả dài), đường nối không cắt chữ hay sai chiều, và không bị cắt mép A4.
 
 ## 3. Yêu cầu môi trường build Word
 
