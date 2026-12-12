@@ -30,7 +30,7 @@ Trước khi chốt bản cuối, tự rà toàn bộ báo cáo theo 4 câu hỏ
    - Những tình huống gãy / mối đe dọa nêu ở phần mở đầu đã có phần phân tích cơ chế xử lý và ca kiểm thử chứng minh tương ứng chưa?
 5. **Câu hỏi "Người ngoài đọc có hiểu mà không cần mở mã nguồn không?"**
    - Báo cáo có còn sót nhãn phân kỳ nội bộ, commit hash, tên script test phụ trợ, tên lớp nội bộ, biến kịch bản mẫu chưa giới thiệu hoặc khóa log thô của script đo không?
-   - Phần Thiết kế đã tách bạch cấu hình mặc định (có thể tham số hóa) khỏi cổng ánh xạ và tên nút ví dụ của môi trường thực nghiệm chưa; phần Môi trường có tránh lộ thông số máy cá nhân hoặc dấu vết giả lập cục bộ khi đề bài không yêu cầu chưa?
+   - Phần Thiết kế đã tách bạch cấu hình mặc định (có thể tham số hóa) khỏi cổng ánh xạ và tên nút ví dụ của môi trường thực nghiệm chưa; phần Môi trường có tránh lộ thông số máy cá nhân hoặc dấu vết giả lập cục bộ khi đề bài không yêu cầu chưa; bảng Công cụ thực nghiệm đã lọc bỏ công cụ làm báo cáo (trình duyệt chụp ảnh màn hình, `Pandoc`) và thay nhãn hiển thị (`Light Mode 1440×900`) bằng đúng phiên bản phần mềm thật chưa?
    - Phần Đặt vấn đề, văn xuôi giải thích cơ chế và các sơ đồ kiến trúc/luồng (trừ ERD và biểu đồ số liệu) đã giữ ở mức khái niệm, thoáng chữ, không rải dày đặc cờ cấu hình, từ khóa SQL hay tên biến nội bộ và không bị sai chiều đường nối chưa?
 
 ## 3. Lằn ranh đỏ về đầu ra (nghiêm cấm rò vào báo cáo)

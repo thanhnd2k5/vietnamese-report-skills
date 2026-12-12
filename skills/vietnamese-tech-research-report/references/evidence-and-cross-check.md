@@ -8,7 +8,7 @@ Bất kỳ con số định lượng hoặc bảng kết quả kiểm chứng n�
 
 | Thành phần bắt buộc | Yêu cầu cụ thể | Ví dụ đúng (CNTT & ATTT) |
 | --- | --- | --- |
-| **1. Công cụ chuẩn & phiên bản** | Khai báo đích danh trong mục/bảng Công cụ (tên phần mềm, nhà cung cấp hoặc cộng đồng, phiên bản chính xác). | `Apache JMeter 5.6.3`, `Pytest 9.2.0`, `Vitest 5.1.0`, `OWASP ZAP 2.15`, `Nmap 7.95`, `Wireshark 4.4`. |
+| **1. Công cụ chuẩn & phiên bản** | Khai báo đích danh trong mục/bảng Công cụ (tên phần mềm, nhà cung cấp hoặc cộng đồng, **đúng số phiên bản thật**). Chỉ liệt kê công cụ trực tiếp chạy kiểm thử, đo tải, quét bảo mật, giám sát hoặc xử lý số liệu; **không** đưa công cụ làm tài liệu (trình duyệt `Chrome/CDP` chụp ảnh minh họa, `Pandoc/Word`, script xuất hình) vào bảng công cụ thực nghiệm (chỉ giữ `Playwright`/`Cypress` khi chạy ca kiểm thử E2E của hệ thống) và **không** điền chế độ giao diện hay độ phân giải (`Light Mode 1440×900`) vào cột phiên bản. | `Apache JMeter 5.6.3`, `Pytest 9.1.1`, `Vitest 5.1.0`, `OWASP ZAP 2.15`, `Nmap 7.95`, `Wireshark 4.4`. |
 | **2. Điều kiện & môi trường đo** | Ghi rõ môi trường thực thi (OS/runtime/mô hình nút) và tham số kịch bản (số luồng, kích thước dữ liệu, cấu hình lab). Tránh tự đưa thông số máy cá nhân (mẫu CPU tiêu dùng, dung lượng RAM lẻ) hoặc chi tiết lộ cách dựng giả lập đơn máy khi đề bài không yêu cầu benchmark phần cứng. | `250` người dùng đồng thời trong `1` giây (`1.500` HTTP requests) trên cụm thử nghiệm Linux 64-bit; quét trên mạng lab cô lập `10.10.0.0/24`. |
 | **3. Bằng chứng thô & ảnh chụp** | Lưu tệp log gốc và chụp ảnh giao diện/kết quả công cụ để sẵn sàng đối chiếu khi bảo vệ. | Tệp `results.jtl`, `statistics.json`, JUnit XML, tệp `.pcap`, báo cáo HTML của ZAP/JMeter và ảnh chụp màn hình tương ứng. |
 

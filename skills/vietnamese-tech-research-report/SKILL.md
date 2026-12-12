@@ -70,7 +70,7 @@ Thực hiện tuần tự từ Pha 1 đến Pha 5; chỉ nạp tệp tham chiế
 
 Trước khi kết thúc, tự xác nhận đủ 5 điều kiện:
 1. Mục lục gọn, không có tiêu đề dạng câu hỏi và không có tiểu mục vụn chỉ dài vài dòng.
-2. Mọi nhận định định lượng và bảng kết quả đều khớp tên công cụ, phiên bản, điều kiện môi trường và tệp/ảnh minh chứng thật; đồng thời sạch nhãn phân kỳ nội bộ, commit hash, biến kịch bản test chưa giải thích và không gán cứng tham số mẫu ở Phần Thiết kế.
+2. Mọi nhận định định lượng và bảng kết quả đều khớp tên công cụ, phiên bản thật, điều kiện môi trường và tệp/ảnh minh chứng; bảng công cụ chỉ liệt kê công cụ kiểm thử/đo đạc (không đưa công cụ chụp ảnh làm báo cáo hay thông số màn hình vào cột phiên bản), đồng thời văn bản sạch nhãn phân kỳ nội bộ, commit hash, biến kịch bản test chưa giải thích và tách bạch tham số mẫu ở Phần Thiết kế.
 3. Các phần ngoài phạm vi được rào rõ thành giả định hoặc hướng mở rộng, không tự bới móc khuyết điểm vô cớ và không chép nhật ký sửa lỗi vào thân bài.
 4. Mọi trích dẫn `[n]` đều có nguồn thật đã đọc qua và nội dung bảng so sánh không suy diễn vượt tài liệu gốc.
 5. Không còn bất kỳ dòng ghi chú phản biện nội bộ nào của AI lọt vào nội dung báo cáo.
