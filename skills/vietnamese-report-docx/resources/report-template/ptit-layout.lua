@@ -13,9 +13,14 @@ function RawBlock(el)
 end
 
 -- Promote table caption lines ("*Bảng X.Y. ...*" or "Bảng X.Y. ...") to Word style "Table Caption".
+-- Require trailing dot + whitespace after the table number so prose starting with "Bảng 0.2 liệt kê..." stays BodyText.
 function Para(el)
   local txt = pandoc.utils.stringify(el)
-  if txt:match('^Bảng%s+%d+[%.%d]*%.') or txt:match('^Bảng%s+[A-Z]%.') then
+  if txt:match('^Bảng%s+%d+%.%s')
+     or txt:match('^Bảng%s+%d+%.%d+%.%s')
+     or txt:match('^Bảng%s+%d+%.%d+%.%d+%.%s')
+     or txt:match('^Bảng%s+[A-Z]%.%s')
+     or txt:match('^Bảng%s+[A-Z]%.%d+%.%s') then
     return pandoc.Div({ pandoc.Para(el.content) }, pandoc.Attr('', {}, { ['custom-style'] = 'Table Caption' }))
   end
   return nil
