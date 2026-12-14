@@ -1,6 +1,7 @@
 /**
  * Shared SVG primitives for academic technical diagrams (monochrome-first default,
  * customizable via PALETTE or per-primitive options). Compatible with render_diagrams.mjs.
+ * Built-in vector icons in ICONS are derived from Lucide Icons (https://lucide.dev, ISC License).
  */
 
 export const PALETTE = {
@@ -198,41 +199,98 @@ export function drawEdgeLabel(cx, cy, lines, {
   });
 }
 
+/** Orthogonal polyline with smooth rounded 90-degree corners (Eraser/modern architecture style). */
+export function roundedPolyline(pts, {
+  r = 8,
+  stroke = PALETTE.stroke,
+  width = 1.6,
+  dashed = false,
+  markerEnd = "",
+  markerStart = "",
+} = {}) {
+  if (!Array.isArray(pts) || pts.length < 2) return "";
+  let d = `M ${pts[0][0]} ${pts[0][1]}`;
+  for (let i = 1; i < pts.length - 1; i++) {
+    const [x0, y0] = pts[i - 1];
+    const [x1, y1] = pts[i];
+    const [x2, y2] = pts[i + 1];
+    const dx1 = x1 - x0;
+    const dy1 = y1 - y0;
+    const dx2 = x2 - x1;
+    const dy2 = y2 - y1;
+    const l1 = Math.hypot(dx1, dy1);
+    const l2 = Math.hypot(dx2, dy2);
+    if (l1 === 0 || l2 === 0) continue;
+    const rad = Math.min(r, l1 / 2, l2 / 2);
+    const sx = x1 - (dx1 / l1) * rad;
+    const sy = y1 - (dy1 / l1) * rad;
+    const ex = x1 + (dx2 / l2) * rad;
+    const ey = y1 + (dy2 / l2) * rad;
+    d += ` L ${sx.toFixed(1)} ${sy.toFixed(1)} Q ${x1} ${y1} ${ex.toFixed(1)} ${ey.toFixed(1)}`;
+  }
+  const last = pts[pts.length - 1];
+  d += ` L ${last[0]} ${last[1]}`;
+  const dashAttr = dashed ? ' stroke-dasharray="6 4"' : "";
+  const endAttr = markerEnd ? ` marker-end="url(#${markerEnd})"` : "";
+  const startAttr = markerStart ? ` marker-start="url(#${markerStart})"` : "";
+  return `<path d="${d}" fill="none" stroke="${stroke}" stroke-width="${width}" stroke-linejoin="round" stroke-linecap="round"${dashAttr}${startAttr}${endAttr}/>`;
+}
+
 /**
- * Monochrome 24x24 line-art technical icons (consistent stroke-width 1.7, #000000)
- * for HLD, deployment topology, network/security, and concept overview diagrams.
+ * Official Lucide 24x24 vector icon paths (ISC License, https://lucide.dev)
+ * for standardized system/infrastructure architecture diagrams (HLD, Topology, Network/Security).
  */
-export const ICONS = {
-  browser:
-    '<rect x="2.5" y="4" width="19" height="16" rx="2"/><line x1="2.5" y1="9" x2="21.5" y2="9"/><circle cx="5.5" cy="6.5" r="0.6" fill="currentColor"/><circle cx="8.2" cy="6.5" r="0.6" fill="currentColor"/>',
+const LUCIDE_RAW = {
+  "app-window":
+    '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M14 4v4"/><path d="M18 4v4"/><path d="M2 8h20"/>',
+  monitor:
+    '<rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/>',
+  globe:
+    '<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>',
   user:
-    '<circle cx="12" cy="8" r="3.8"/><path d="M5 20a7 7 0 0 1 14 0"/>',
-  gateway:
-    '<path d="M3 12h6.5l4-5.5H20.5"/><path d="M9.5 12l4 5.5H20.5"/><path d="M18 4.5l2.5 2-2.5 2"/><path d="M18 15.5l2.5 2-2.5 2"/>',
-  api:
-    '<rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><circle cx="6.8" cy="7.5" r="0.7" fill="currentColor"/><circle cx="6.8" cy="16.5" r="0.7" fill="currentColor"/><line x1="10.5" y1="7.5" x2="17.5" y2="7.5"/><line x1="10.5" y1="16.5" x2="17.5" y2="16.5"/>',
-  transfer:
-    '<path d="M4 8.5h15.5"/><path d="M16.5 5.5l3 3-3 3"/><path d="M20 15.5H4.5"/><path d="M7.5 12.5l-3 3 3 3"/>',
-  worker:
-    '<circle cx="12" cy="12" r="4.6"/><circle cx="12" cy="12" r="1.8"/><path d="M12 3.5V7.4M12 16.6V20.5M3.5 12H7.4M16.6 12H20.5M6 6l2.7 2.7M15.3 15.3L18 18M18 6l-2.7 2.7M8.7 15.3L6 18"/>',
-  storage:
-    '<rect x="3" y="4.5" width="18" height="15" rx="2"/><line x1="3" y1="14" x2="21" y2="14"/><line x1="7" y1="9.2" x2="17" y2="9.2"/><circle cx="7" cy="16.8" r="0.7" fill="currentColor"/><circle cx="10.2" cy="16.8" r="0.7" fill="currentColor"/>',
-  database:
-    '<ellipse cx="12" cy="6" rx="7" ry="2.6"/><path d="M5 6v12c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6V6"/><path d="M5 12c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6"/>',
-  shield:
-    '<path d="M12 3l7 3v5.2c0 4.5-3 8.1-7 9.8-4-1.7-7-5.3-7-9.8V6l7-3z"/><path d="M9.3 12l1.8 1.9 3.8-3.8"/>',
-  lock:
-    '<rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/><circle cx="12" cy="15.5" r="1.1" fill="currentColor"/>',
-  file:
-    '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="15" y2="16"/>',
+    '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
   cloud:
-    '<path d="M7.2 18.2h9.8a3.8 3.8 0 0 0 .8-7.5A5.2 5.2 0 0 0 7.6 9.3 3.6 3.6 0 0 0 7.2 18.2z"/>',
+    '<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9"/>',
+  network:
+    '<rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/>',
+  split:
+    '<path d="M16 3h5v5"/><path d="M8 3H3v5"/><path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3"/><path d="m15 9 6-6"/>',
+  server:
+    '<rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/>',
+  lock:
+    '<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+  "shield-check":
+    '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
+  "arrow-left-right":
+    '<path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/>',
+  cpu:
+    '<path d="M12 20v2"/><path d="M12 2v2"/><path d="M17 20v2"/><path d="M17 2v2"/><path d="M2 12h2"/><path d="M2 17h2"/><path d="M2 7h2"/><path d="M20 12h2"/><path d="M20 17h2"/><path d="M20 7h2"/><path d="M7 20v2"/><path d="M7 2v2"/><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="8" y="8" width="8" height="8" rx="1"/>',
+  cog:
+    '<path d="M11 10.27 7 3.34"/><path d="m11 13.73-4 6.93"/><path d="M12 22v-2"/><path d="M12 2v2"/><path d="M14 12h8"/><path d="m17 20.66-1-1.73"/><path d="m17 3.34-1 1.73"/><path d="M2 12h2"/><path d="m20.66 17-1.73-1"/><path d="m20.66 7-1.73 1"/><path d="m3.34 17 1.73-1"/><path d="m3.34 7 1.73 1"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="12" r="8"/>',
+  database:
+    '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/>',
+  "hard-drive":
+    '<path d="M10 16h.01"/><path d="M2.212 11.577a2 2 0 0 0-.212.896V18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5.527a2 2 0 0 0-.212-.896L18.55 5.11A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/><path d="M21.946 12.013H2.054"/><path d="M6 16h.01"/>',
+  "file-text":
+    '<path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>',
 };
 
-/** Render a built-in monochrome SVG icon from ICONS at (x, y). */
+export const ICONS = {
+  ...LUCIDE_RAW,
+  browser: LUCIDE_RAW["app-window"],
+  gateway: LUCIDE_RAW.network,
+  api: LUCIDE_RAW.server,
+  shield: LUCIDE_RAW["shield-check"],
+  transfer: LUCIDE_RAW["arrow-left-right"],
+  worker: LUCIDE_RAW.cpu,
+  storage: LUCIDE_RAW["hard-drive"],
+  file: LUCIDE_RAW["file-text"],
+};
+
+/** Render an official Lucide monochrome SVG icon at (x, y). */
 export function drawIcon(name, x, y, size = 20, {
-  stroke = PALETTE.stroke,
-  strokeWidth = 1.7,
+  stroke = "#111827",
+  strokeWidth = 1.8,
 } = {}) {
   const paths = ICONS[name];
   if (!paths) {
@@ -241,7 +299,112 @@ export function drawIcon(name, x, y, size = 20, {
   return `<svg x="${x}" y="${y}" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${stroke}" color="${stroke}" stroke-width="${strokeWidth}" stroke-linecap="round" stroke-linejoin="round">${paths}</svg>`;
 }
 
-/** Render a classic white/black database or storage cylinder with optional icon. */
+/** Render a dashed or solid boundary group box (tier/zone/subnet) with top-edge .halo title. */
+export function drawGroupBox(x, y, w, h, title, {
+  titleOffsetX = 16,
+  stroke = "#6B7280",
+  strokeWidth = 1.25,
+  dashed = true,
+  rx = 10,
+  fontSize = 11.5,
+} = {}) {
+  const dashAttr = dashed ? ' stroke-dasharray="6 4"' : "";
+  return `
+  <g>
+    <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="#FFFFFF" stroke="${stroke}" stroke-width="${strokeWidth}"${dashAttr}/>
+    <text x="${x + titleOffsetX}" y="${y}" dominant-baseline="central" font-size="${fontSize}" font-weight="700" fill="#374151" class="halo">${esc(title)}</text>
+  </g>`;
+}
+
+/**
+ * Grammar 1 (True Icon-First, AWS/CNCF monochrome style):
+ * Standalone large Lucide icon (40-44px) with centered title and subtitle underneath — no outer box.
+ */
+export function drawIconNode(cx, iconTopY, icon, title, subtitle = "", {
+  iconSize = 42,
+  stroke = "#111827",
+  strokeWidth = 1.7,
+  titleSize = 13.5,
+  subSize = 11.8,
+} = {}) {
+  const iconX = cx - iconSize / 2;
+  const titleY = iconTopY + iconSize + 15;
+  const subY = titleY + 17;
+  return `
+  <g>
+    ${drawIcon(icon, iconX.toFixed(1), iconTopY, iconSize, { stroke, strokeWidth })}
+    <text x="${cx}" y="${titleY.toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="${titleSize}" font-weight="700" fill="#111827">${esc(title)}</text>
+    ${subtitle ? `<text x="${cx}" y="${subY.toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="${subSize}" font-weight="400" fill="#4B5563">${esc(subtitle)}</text>` : ""}
+  </g>`;
+}
+
+/**
+ * Grammar 2 (Uniform Icon-Tile Cards, Eraser.io monochrome style):
+ * Rounded card (rx=10) with a high-contrast solid dark #111827 icon tile and crisp white Lucide stroke.
+ * Supports iconPos = "left" (standard horizontal card) or "top" (compact multi-column grid card).
+ */
+export function drawIconCard(x, y, w, h, icon, title, lines = [], {
+  iconPos = "left",
+  tileSize = 36,
+  iconSize = 20,
+  stroke = "#111827",
+  strokeWidth = 1.5,
+  tileFill = "#111827",
+  dashed = false,
+  rx = 10,
+  titleSize = 13.5,
+  bodySize = 11.8,
+  lineHeight = 1.32,
+} = {}) {
+  const dashAttr = dashed ? ' stroke-dasharray="6 4"' : "";
+  const arr = Array.isArray(lines) ? lines : lines ? [String(lines)] : [];
+  const hasLines = arr.length > 0;
+  const step = bodySize * lineHeight;
+  const bodyBlockH = hasLines ? arr.length * step : 0;
+  const titleH = titleSize * 1.25;
+  const gap = hasLines ? 4 : 0;
+
+  if (iconPos === "top") {
+    const cx = x + w / 2;
+    const tSize = Math.min(tileSize, 32);
+    const iSize = Math.min(iconSize, 18);
+    const tileGap = 7;
+    const totalH = tSize + tileGap + titleH + gap + bodyBlockH;
+    const topY = y + (h - totalH) / 2;
+    const tileX = cx - tSize / 2;
+    const titleY = topY + tSize + tileGap + titleH / 2;
+    const bodyCy = topY + tSize + tileGap + titleH + gap + bodyBlockH / 2;
+    return `
+    <g>
+      <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="#FFFFFF" stroke="${stroke}" stroke-width="${strokeWidth}"${dashAttr}/>
+      <rect x="${tileX.toFixed(1)}" y="${topY.toFixed(1)}" width="${tSize}" height="${tSize}" rx="7" fill="${tileFill}"/>
+      ${drawIcon(icon, (tileX + (tSize - iSize) / 2).toFixed(1), (topY + (tSize - iSize) / 2).toFixed(1), iSize, { stroke: "#FFFFFF", strokeWidth: 1.9 })}
+      <text x="${cx}" y="${titleY.toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="${titleSize}" font-weight="700" fill="#111827">${esc(title)}</text>
+      ${hasLines ? textLines(cx, bodyCy, arr, { size: bodySize, weight: 400, fill: "#4B5563", lineHeight }) : ""}
+    </g>`;
+  }
+
+  const tileX = x + 12;
+  const tileY = y + (h - tileSize) / 2;
+  const textX = tileX + tileSize + 12;
+  const totalTextH = titleH + gap + bodyBlockH;
+  const topY = y + (h - totalTextH) / 2;
+  const titleY = topY + titleH / 2;
+  const bodyCy = topY + titleH + gap + bodyBlockH / 2;
+  return `
+  <g>
+    <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="#FFFFFF" stroke="${stroke}" stroke-width="${strokeWidth}"${dashAttr}/>
+    <rect x="${tileX}" y="${tileY.toFixed(1)}" width="${tileSize}" height="${tileSize}" rx="8" fill="${tileFill}"/>
+    ${drawIcon(icon, (tileX + (tileSize - iconSize) / 2).toFixed(1), (tileY + (tileSize - iconSize) / 2).toFixed(1), iconSize, { stroke: "#FFFFFF", strokeWidth: 1.9 })}
+    <text x="${textX}" y="${titleY.toFixed(1)}" text-anchor="start" dominant-baseline="central" font-size="${titleSize}" font-weight="700" fill="#111827">${esc(title)}</text>
+    ${hasLines ? textLines(textX, bodyCy, arr, { size: bodySize, weight: 400, fill: "#4B5563", lineHeight, anchor: "start" }) : ""}
+  </g>`;
+}
+
+/**
+ * Grammar 3 (Pure Academic Geometric):
+ * Classic white/black database or storage cylinder without redundant inner icons.
+ */
 export function drawCylinder(x, y, w, h, title, lines = [], {
   ry = 9,
   stroke = PALETTE.stroke,
@@ -249,8 +412,6 @@ export function drawCylinder(x, y, w, h, title, lines = [], {
   titleSize = 13,
   bodySize = 11.8,
   lineHeight = 1.36,
-  icon = "",
-  iconSize = 17,
 } = {}) {
   const rx = w / 2;
   const cx = x + rx;
@@ -269,96 +430,10 @@ export function drawCylinder(x, y, w, h, title, lines = [], {
   const titleY = textTop + titleH / 2;
   const bodyCy = textTop + titleH + gap + bodyBlockH / 2;
 
-  let titleMarkup;
-  if (icon && ICONS[icon]) {
-    const approxTitleW = String(title).length * titleSize * 0.58;
-    const totalRowW = iconSize + 6 + approxTitleW;
-    const iconX = cx - totalRowW / 2;
-    const titleX = iconX + iconSize + 6;
-    titleMarkup = `
-      ${drawIcon(icon, iconX.toFixed(1), (titleY - iconSize / 2).toFixed(1), iconSize, { stroke })}
-      <text x="${titleX.toFixed(1)}" y="${titleY.toFixed(1)}" text-anchor="start" dominant-baseline="central" font-size="${titleSize}" font-weight="700" fill="${PALETTE.ink}">${esc(title)}</text>
-    `;
-  } else {
-    titleMarkup = `<text x="${cx}" y="${titleY.toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="${titleSize}" font-weight="700" fill="${PALETTE.ink}">${esc(title)}</text>`;
-  }
-
   return `
   <g>
     <path d="M ${x},${topCy} L ${x},${botCy} A ${rx},${ry} 0 0 0 ${x + w},${botCy} L ${x + w},${topCy} Z" fill="#FFFFFF" stroke="${stroke}" stroke-width="${strokeWidth}"/>
     <ellipse cx="${cx}" cy="${topCy}" rx="${rx}" ry="${ry}" fill="#FFFFFF" stroke="${stroke}" stroke-width="${strokeWidth}"/>
-    ${titleMarkup}
-    ${hasLines ? textLines(cx, bodyCy, arr, { size: bodySize, weight: 400, fill: PALETTE.textMuted, lineHeight }) : ""}
-  </g>`;
-}
-
-/**
- * Render an academic component box with an optional monochrome icon ("left" or "top").
- */
-export function drawNodeCard(x, y, w, h, title, lines = [], {
-  icon = "",
-  iconPos = "left",
-  iconSize = 22,
-  stroke = PALETTE.stroke,
-  strokeWidth = 1.5,
-  dashed = false,
-  rx = 4,
-  titleSize = 13.5,
-  bodySize = 12,
-  lineHeight = 1.35,
-} = {}) {
-  const dashAttr = dashed ? ' stroke-dasharray="6 4"' : "";
-  const arr = Array.isArray(lines) ? lines : lines ? [String(lines)] : [];
-  const hasLines = arr.length > 0;
-  const step = bodySize * lineHeight;
-  const bodyBlockH = hasLines ? arr.length * step : 0;
-  const titleH = titleSize * 1.25;
-  const gap = hasLines ? 4 : 0;
-
-  if (icon && ICONS[icon] && iconPos === "top") {
-    const cx = x + w / 2;
-    const iconGap = 6;
-    const totalH = iconSize + iconGap + titleH + gap + bodyBlockH;
-    const topY = y + (h - totalH) / 2;
-    const titleY = topY + iconSize + iconGap + titleH / 2;
-    const bodyCy = topY + iconSize + iconGap + titleH + gap + bodyBlockH / 2;
-    return `
-    <g>
-      <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="#FFFFFF" stroke="${stroke}" stroke-width="${strokeWidth}"${dashAttr}/>
-      ${drawIcon(icon, (cx - iconSize / 2).toFixed(1), topY.toFixed(1), iconSize, { stroke })}
-      <text x="${cx}" y="${titleY.toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="${titleSize}" font-weight="700" fill="${PALETTE.ink}">${esc(title)}</text>
-      ${hasLines ? textLines(cx, bodyCy, arr, { size: bodySize, weight: 400, fill: PALETTE.textMuted, lineHeight }) : ""}
-    </g>`;
-  }
-
-  if (icon && ICONS[icon]) {
-    const padL = 14;
-    const badgeW = iconSize + 10;
-    const badgeX = x + padL;
-    const badgeY = y + (h - badgeW) / 2;
-    const textX = badgeX + badgeW + 12;
-    const totalTextH = titleH + gap + bodyBlockH;
-    const topY = y + (h - totalTextH) / 2;
-    const titleY = topY + titleH / 2;
-    const bodyCy = topY + titleH + gap + bodyBlockH / 2;
-    return `
-    <g>
-      <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="#FFFFFF" stroke="${stroke}" stroke-width="${strokeWidth}"${dashAttr}/>
-      <rect x="${badgeX.toFixed(1)}" y="${badgeY.toFixed(1)}" width="${badgeW}" height="${badgeW}" rx="4" fill="#FFFFFF" stroke="${PALETTE.borderLight}" stroke-width="1.1"/>
-      ${drawIcon(icon, (badgeX + 5).toFixed(1), (badgeY + 5).toFixed(1), iconSize, { stroke })}
-      <text x="${textX.toFixed(1)}" y="${titleY.toFixed(1)}" text-anchor="start" dominant-baseline="central" font-size="${titleSize}" font-weight="700" fill="${PALETTE.ink}">${esc(title)}</text>
-      ${hasLines ? textLines(textX.toFixed(1), bodyCy, arr, { size: bodySize, weight: 400, fill: PALETTE.textMuted, lineHeight, anchor: "start" }) : ""}
-    </g>`;
-  }
-
-  const cx = x + w / 2;
-  const totalH = titleH + gap + bodyBlockH;
-  const topY = y + (h - totalH) / 2;
-  const titleY = topY + titleH / 2;
-  const bodyCy = topY + titleH + gap + bodyBlockH / 2;
-  return `
-  <g>
-    <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="#FFFFFF" stroke="${stroke}" stroke-width="${strokeWidth}"${dashAttr}/>
     <text x="${cx}" y="${titleY.toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="${titleSize}" font-weight="700" fill="${PALETTE.ink}">${esc(title)}</text>
     ${hasLines ? textLines(cx, bodyCy, arr, { size: bodySize, weight: 400, fill: PALETTE.textMuted, lineHeight }) : ""}
   </g>`;
