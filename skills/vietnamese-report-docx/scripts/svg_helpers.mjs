@@ -236,6 +236,169 @@ export function roundedPolyline(pts, {
   return `<path d="${d}" fill="none" stroke="${stroke}" stroke-width="${width}" stroke-linejoin="round" stroke-linecap="round"${dashAttr}${startAttr}${endAttr}/>`;
 }
 
+/** Create a node geometry box { x, y, w, h, cx, cy, l, r, t, b } for exact arrow anchoring. */
+export function nodeBox(x, y, w, h) {
+  return {
+    x,
+    y,
+    w,
+    h,
+    cx: x + w / 2,
+    cy: y + h / 2,
+    l: x,
+    r: x + w,
+    t: y,
+    b: y + h,
+  };
+}
+
+/** Compute an exact edge anchor [x, y] on a nodeBox ("t" | "b" | "l" | "r", ratio in 0..1). */
+export function port(node, side, ratio = 0.5) {
+  switch (side) {
+    case "t": return [+(node.x + node.w * ratio).toFixed(1), node.y];
+    case "b": return [+(node.x + node.w * ratio).toFixed(1), node.y + node.h];
+    case "l": return [node.x, +(node.y + node.h * ratio).toFixed(1)];
+    case "r": return [node.x + node.w, +(node.y + node.h * ratio).toFixed(1)];
+    default: throw new Error(`Invalid port side "${side}". Use "t", "b", "l", or "r".`);
+  }
+}
+
+/**
+ * Connect two nodeBox anchors with an orthogonal rounded path so arrows never drift off edges.
+ */
+export function connect(fromNode, toNode, {
+  fromSide = "b",
+  toSide = "t",
+  fromRatio = 0.5,
+  toRatio = 0.5,
+  viaX,
+  viaY,
+  r = 8,
+  stroke = PALETTE.stroke,
+  width = 1.6,
+  dashed = false,
+  markerStart = "",
+  markerEnd = "arrow",
+} = {}) {
+  const p1 = port(fromNode, fromSide, fromRatio);
+  const p2 = port(toNode, toSide, toRatio);
+  const fromVert = fromSide === "t" || fromSide === "b";
+  const toVert = toSide === "t" || toSide === "b";
+
+  let pts;
+  if (fromVert && toVert) {
+    if (Math.abs(p1[0] - p2[0]) < 0.5 && viaY === undefined) {
+      pts = [p1, p2];
+    } else {
+      const my = viaY ?? +((p1[1] + p2[1]) / 2).toFixed(1);
+      pts = [p1, [p1[0], my], [p2[0], my], p2];
+    }
+  } else if (!fromVert && !toVert) {
+    if (Math.abs(p1[1] - p2[1]) < 0.5 && viaX === undefined) {
+      pts = [p1, p2];
+    } else {
+      const mx = viaX ?? +((p1[0] + p2[0]) / 2).toFixed(1);
+      pts = [p1, [mx, p1[1]], [mx, p2[1]], p2];
+    }
+  } else if (fromVert && !toVert) {
+    if (viaY !== undefined) {
+      pts = [p1, [p1[0], viaY], [p2[0], viaY], p2];
+    } else {
+      pts = [p1, [p1[0], p2[1]], p2];
+    }
+  } else {
+    if (viaX !== undefined) {
+      pts = [p1, [viaX, p1[1]], [viaX, p2[1]], p2];
+    } else {
+      pts = [p1, [p2[0], p1[1]], p2];
+    }
+  }
+  return roundedPolyline(pts, { r, stroke, width, dashed, markerStart, markerEnd });
+}
+
+/**
+ * Symmetrical horizontal bus connecting 1+ source points to 1+ target points at y = busY.
+ * Outer single-stem corners are rounded identically; interior junctions meet cleanly at 90 degrees.
+ * Each item is { pt: [x, y], markerStart?, markerEnd? } or { node, side, ratio?, markerStart?, markerEnd? }.
+ */
+export function connectBus(sources, targets, busY, {
+  r = 8,
+  stroke = PALETTE.stroke,
+  width = 1.6,
+  dashed = false,
+  defaultSourceMarker = "",
+  defaultTargetMarker = "arrow",
+} = {}) {
+  const resolve = (item, isSource) => {
+    const pt = item.pt ?? port(item.node, item.side ?? (isSource ? "b" : "t"), item.ratio ?? 0.5);
+    return {
+      x: pt[0],
+      y: pt[1],
+      isSource,
+      marker: isSource
+        ? (item.markerStart ?? defaultSourceMarker)
+        : (item.markerEnd ?? defaultTargetMarker),
+    };
+  };
+  const stems = [
+    ...sources.map((s) => resolve(s, true)),
+    ...targets.map((t) => resolve(t, false)),
+  ];
+  if (stems.length < 2) return "";
+
+  const xs = stems.map((s) => s.x);
+  const minX = Math.min(...xs);
+  const maxX = Math.max(...xs);
+  const leftStems = stems.filter((s) => Math.abs(s.x - minX) < 0.5);
+  const rightStems = stems.filter((s) => Math.abs(s.x - maxX) < 0.5);
+
+  const canRoundLeft = maxX - minX > 1 && leftStems.length === 1;
+  const canRoundRight = maxX - minX > 1 && rightStems.length === 1;
+  const leftR = canRoundLeft
+    ? Math.min(r, Math.abs(leftStems[0].y - busY) / 2, (maxX - minX) / 2)
+    : 0;
+  const rightR = canRoundRight
+    ? Math.min(r, Math.abs(rightStems[0].y - busY) / 2, (maxX - minX) / 2)
+    : 0;
+
+  const parts = [];
+  const busStartX = +(minX + leftR).toFixed(1);
+  const busEndX = +(maxX - rightR).toFixed(1);
+  if (busEndX > busStartX) {
+    parts.push(polyline([[busStartX, busY], [busEndX, busY]], { stroke, width, dashed }));
+  }
+
+  for (const s of stems) {
+    const isLeftOuter = canRoundLeft && s === leftStems[0];
+    const isRightOuter = canRoundRight && s === rightStems[0];
+    const opts = {
+      r: isLeftOuter ? leftR : isRightOuter ? rightR : 0,
+      stroke,
+      width,
+      dashed,
+      markerStart: s.isSource ? s.marker : "",
+      markerEnd: !s.isSource ? s.marker : "",
+    };
+    if (isLeftOuter) {
+      const pts = s.isSource
+        ? [[s.x, s.y], [s.x, busY], [busStartX, busY]]
+        : [[busStartX, busY], [s.x, busY], [s.x, s.y]];
+      parts.push(roundedPolyline(pts, opts));
+    } else if (isRightOuter) {
+      const pts = s.isSource
+        ? [[s.x, s.y], [s.x, busY], [busEndX, busY]]
+        : [[busEndX, busY], [s.x, busY], [s.x, s.y]];
+      parts.push(roundedPolyline(pts, opts));
+    } else {
+      const pts = s.isSource
+        ? [[s.x, s.y], [s.x, busY]]
+        : [[s.x, busY], [s.x, s.y]];
+      parts.push(polyline(pts, opts));
+    }
+  }
+  return parts.join("\n");
+}
+
 /**
  * Official Lucide 24x24 vector icon paths (ISC License, https://lucide.dev)
  * for standardized system/infrastructure architecture diagrams (HLD, Topology, Network/Security).
