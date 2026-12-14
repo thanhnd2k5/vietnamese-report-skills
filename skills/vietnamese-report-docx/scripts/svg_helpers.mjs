@@ -199,41 +199,9 @@ export function drawEdgeLabel(cx, cy, lines, {
   });
 }
 
-function appendSegmentWithHops(x0, y0, x1, y1, hops, hopR) {
-  if (!hops || hops.length === 0 || Math.abs(y0 - y1) > 0.5) {
-    return ` L ${Number(x1).toFixed(1)} ${Number(y1).toFixed(1)}`;
-  }
-  const y = y0;
-  const lo = Math.min(x0, x1) + hopR + 2;
-  const hi = Math.max(x0, x1) - hopR - 2;
-  const xs = [];
-  for (const h of hops) {
-    if (typeof h === "number") {
-      if (h > lo && h < hi) xs.push(h);
-    } else if (Array.isArray(h) && Math.abs(h[1] - y) <= 0.5 && h[0] > lo && h[0] < hi) {
-      xs.push(h[0]);
-    }
-  }
-  if (xs.length === 0) {
-    return ` L ${Number(x1).toFixed(1)} ${Number(y1).toFixed(1)}`;
-  }
-  const dir = x1 > x0 ? 1 : -1;
-  xs.sort((a, b) => (dir > 0 ? a - b : b - a));
-  let seg = "";
-  for (const hx of xs) {
-    const startX = hx - dir * hopR;
-    const endX = hx + dir * hopR;
-    const sweep = dir > 0 ? 1 : 0;
-    seg += ` L ${startX.toFixed(1)} ${y.toFixed(1)} A ${hopR} ${hopR} 0 0 ${sweep} ${endX.toFixed(1)} ${y.toFixed(1)}`;
-  }
-  return `${seg} L ${Number(x1).toFixed(1)} ${Number(y1).toFixed(1)}`;
-}
-
-/** Orthogonal polyline with smooth rounded 90-degree corners and optional bridge hops over crossed wires. */
+/** Orthogonal polyline with smooth rounded 90-degree corners (Eraser/modern architecture style). */
 export function roundedPolyline(pts, {
   r = 8,
-  hops = [],
-  hopR = 5.5,
   stroke = PALETTE.stroke,
   width = 1.6,
   dashed = false,
@@ -241,9 +209,7 @@ export function roundedPolyline(pts, {
   markerStart = "",
 } = {}) {
   if (!Array.isArray(pts) || pts.length < 2) return "";
-  let curX = pts[0][0];
-  let curY = pts[0][1];
-  let d = `M ${curX} ${curY}`;
+  let d = `M ${pts[0][0]} ${pts[0][1]}`;
   for (let i = 1; i < pts.length - 1; i++) {
     const [x0, y0] = pts[i - 1];
     const [x1, y1] = pts[i];
@@ -260,13 +226,10 @@ export function roundedPolyline(pts, {
     const sy = y1 - (dy1 / l1) * rad;
     const ex = x1 + (dx2 / l2) * rad;
     const ey = y1 + (dy2 / l2) * rad;
-    d += appendSegmentWithHops(curX, curY, sx, sy, hops, hopR);
-    d += ` Q ${x1} ${y1} ${ex.toFixed(1)} ${ey.toFixed(1)}`;
-    curX = ex;
-    curY = ey;
+    d += ` L ${sx.toFixed(1)} ${sy.toFixed(1)} Q ${x1} ${y1} ${ex.toFixed(1)} ${ey.toFixed(1)}`;
   }
   const last = pts[pts.length - 1];
-  d += appendSegmentWithHops(curX, curY, last[0], last[1], hops, hopR);
+  d += ` L ${last[0]} ${last[1]}`;
   const dashAttr = dashed ? ' stroke-dasharray="6 4"' : "";
   const endAttr = markerEnd ? ` marker-end="url(#${markerEnd})"` : "";
   const startAttr = markerStart ? ` marker-start="url(#${markerStart})"` : "";
@@ -311,8 +274,6 @@ export function connect(fromNode, toNode, {
   viaX,
   viaY,
   r = 8,
-  hops = [],
-  hopR = 5.5,
   stroke = PALETTE.stroke,
   width = 1.6,
   dashed = false,
@@ -352,19 +313,16 @@ export function connect(fromNode, toNode, {
       pts = [p1, [p2[0], p1[1]], p2];
     }
   }
-  return roundedPolyline(pts, { r, hops, hopR, stroke, width, dashed, markerStart, markerEnd });
+  return roundedPolyline(pts, { r, stroke, width, dashed, markerStart, markerEnd });
 }
 
 /**
  * Symmetrical horizontal bus connecting 1+ source points to 1+ target points at y = busY.
  * Outer single-stem corners are rounded identically; interior junctions meet cleanly at 90 degrees.
- * Pass hopXs to draw semicircular bridge arcs where the horizontal bus crosses unrelated vertical wires.
  * Each item is { pt: [x, y], markerStart?, markerEnd? } or { node, side, ratio?, markerStart?, markerEnd? }.
  */
 export function connectBus(sources, targets, busY, {
   r = 8,
-  hopXs = [],
-  hopR = 5.5,
   stroke = PALETTE.stroke,
   width = 1.6,
   dashed = false,
@@ -407,11 +365,7 @@ export function connectBus(sources, targets, busY, {
   const busStartX = +(minX + leftR).toFixed(1);
   const busEndX = +(maxX - rightR).toFixed(1);
   if (busEndX > busStartX) {
-    parts.push(
-      hopXs.length > 0
-        ? roundedPolyline([[busStartX, busY], [busEndX, busY]], { r: 0, hops: hopXs, hopR, stroke, width, dashed })
-        : polyline([[busStartX, busY], [busEndX, busY]], { stroke, width, dashed })
-    );
+    parts.push(polyline([[busStartX, busY], [busEndX, busY]], { stroke, width, dashed }));
   }
 
   for (const s of stems) {
