@@ -16,7 +16,7 @@ Nếu môi trường đã cài sẵn `vietnamese-tech-report-writing`, đọc v�
 
 ## 2. Vòng phản biện nội bộ (đóng vai giảng viên / hội đồng)
 
-Trước khi chốt bản cuối, tự rà toàn bộ báo cáo theo 4 câu hỏi phản biện dưới đây:
+Trước khi chốt bản cuối, tự rà toàn bộ báo cáo theo 5 câu hỏi phản biện dưới đây:
 
 1. **Câu hỏi "Tại sao chọn giải pháp/công nghệ này?"**
    - Đã có đối chiếu với phương án thay thế và lý giải đánh đổi dựa trên ràng buộc bài toán chưa, hay chỉ liệt kê tên công nghệ như từ điển?
@@ -29,9 +29,9 @@ Trước khi chốt bản cuối, tự rà toàn bộ báo cáo theo 4 câu hỏ
 4. **Câu hỏi "Đầu và cuối bài có khớp nhau không?"**
    - Những tình huống gãy / mối đe dọa nêu ở phần mở đầu đã có phần phân tích cơ chế xử lý và ca kiểm thử chứng minh tương ứng chưa?
 5. **Câu hỏi "Người ngoài đọc có hiểu mà không cần mở mã nguồn không?"**
-   - Báo cáo có còn sót nhãn phân kỳ nội bộ, commit hash, tên script test phụ trợ, tên lớp nội bộ, biến kịch bản mẫu chưa giới thiệu hoặc khóa log thô của script đo không?
-   - Phần Thiết kế đã tách bạch cấu hình mặc định (có thể tham số hóa) khỏi cổng ánh xạ và tên nút ví dụ của môi trường thực nghiệm chưa; phần Môi trường có tránh lộ thông số máy cá nhân hoặc dấu vết giả lập cục bộ khi đề bài không yêu cầu chưa; bảng Công cụ thực nghiệm đã lọc bỏ công cụ làm báo cáo (trình duyệt chụp ảnh màn hình, `Pandoc`) và thay nhãn hiển thị (`Light Mode 1440×900`) bằng đúng phiên bản phần mềm thật chưa?
-   - Phần Đặt vấn đề, văn xuôi giải thích cơ chế và các sơ đồ kiến trúc/luồng (trừ ERD và biểu đồ số liệu) đã giữ ở mức khái niệm, thoáng chữ, không rải dày đặc cờ cấu hình, từ khóa SQL hay tên biến nội bộ và không bị sai chiều đường nối chưa?
+   - Báo cáo có còn sót dấu vết nội bộ quá trình dev (nhãn phân kỳ, commit hash, tên script phụ trợ, biến hoặc khóa log thô chưa giải thích) không?
+   - Phần Thiết kế đã tách bạch cấu hình kiến trúc chung khỏi ví dụ triển khai chưa; phần Môi trường có tránh thông số máy cá nhân không liên quan; bảng Công cụ thực nghiệm có chỉ liệt kê đúng công cụ đo/kiểm thử kèm phiên bản thật không?
+   - Phần Đặt vấn đề, văn xuôi và các sơ đồ kiến trúc/luồng (trừ ERD và biểu đồ số liệu) đã giữ mức khái niệm sạch, không cắt chéo rối luồng hay sai chiều đường nối chưa?
 
 ## 3. Lằn ranh đỏ về đầu ra (nghiêm cấm rò vào báo cáo)
 

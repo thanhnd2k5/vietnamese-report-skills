@@ -317,8 +317,9 @@ export function connect(fromNode, toNode, {
 }
 
 /**
- * Symmetrical horizontal bus connecting 1+ source points to 1+ target points at y = busY.
+ * Symmetrical horizontal bus for simple single-role fan-out/fan-in at y = busY.
  * Outer single-stem corners are rounded identically; interior junctions meet cleanly at 90 degrees.
+ * Prefer direct 1-to-1 connect() edges when merging multiple distinct roles would blur flows.
  * Each item is { pt: [x, y], markerStart?, markerEnd? } or { node, side, ratio?, markerStart?, markerEnd? }.
  */
 export function connectBus(sources, targets, busY, {
@@ -444,9 +445,11 @@ export const ICONS = {
   gateway: LUCIDE_RAW.network,
   api: LUCIDE_RAW.server,
   shield: LUCIDE_RAW["shield-check"],
+  flow: LUCIDE_RAW["arrow-left-right"],
   transfer: LUCIDE_RAW["arrow-left-right"],
   worker: LUCIDE_RAW.cpu,
   storage: LUCIDE_RAW["hard-drive"],
+  db: LUCIDE_RAW.database,
   file: LUCIDE_RAW["file-text"],
 };
 
